@@ -1,0 +1,261 @@
+# Álgebra | El idioma del cálculo. En ecuaciones diferenciales, una línea es cálculo y las cinco siguientes son álgebra.
+## ★ Operaciones con polinomios
+Solo se suman términos **semejantes**: misma letra con el mismo exponente. Para multiplicar, cada término del primero multiplica a **cada** término del segundo.
+$$(a+b)(c+d)=ac+ad+bc+bd$$
+EJ: Multiplica $(2x-3)(x^2+4x-1)$.
+> $2x$ por todo: $2x^3+8x^2-2x$.
+> $-3$ por todo: $-3x^2-12x+3$.
+> Suma: $2x^3+5x^2-14x+3$.
+OJO: al restar un polinomio cambia el signo de todos sus términos, no solo del primero.
+E: $(3x^2-x+4)-(x^2-5x+7)$ || $2x^2+4x-3$ || eq((3*x**2-x+4)-(x**2-5*x+7),2*x**2+4*x-3)
+E: $(x-2)(x+5)$ || $x^2+3x-10$ || eq((x-2)*(x+5),x**2+3*x-10)
+E: $(x^2-x+1)(x+1)$ || $x^3+1$ || eq((x**2-x+1)*(x+1),x**3+1)
+## Productos notables
+Son multiplicaciones tan frecuentes que conviene saberlas de memoria:
+$$(a\pm b)^2=a^2\pm2ab+b^2\qquad (a+b)(a-b)=a^2-b^2$$
+$$(a\pm b)^3=a^3\pm3a^2b+3ab^2\pm b^3$$
+EJ: Desarrolla $(3x-2y)^2$.
+> Cuadrado del primero: $9x^2$.
+> Doble producto: $2\cdot3x\cdot2y=12xy$, con signo menos.
+> Cuadrado del segundo: $4y^2$.
+> $9x^2-12xy+4y^2$.
+OJO: el doble producto es lo que más se olvida. $(x+3)^2$ no es $x^2+9$.
+E: $(x+5)^2$ || $x^2+10x+25$ || eq((x+5)**2,x**2+10*x+25)
+E: $(2x+7)(2x-7)$ || $4x^2-49$ || eq((2*x+7)*(2*x-7),4*x**2-49)
+E: $(x-2)^3$ || $x^3-6x^2+12x-8$ || eq((x-2)**3,x**3-6*x**2+12*x-8)
+## ★ Factorización: factor común y agrupación
+Factorizar es deshacer una multiplicación. **Siempre** se empieza por el factor común: el mayor número y la menor potencia de cada letra que estén en todos los términos.
+Con cuatro términos, prueba **agrupar** de a dos y busca un paréntesis repetido.
+EJ: Factoriza $2x^3-6x^2+5x-15$.
+> Agrupa: $(2x^3-6x^2)+(5x-15)$.
+> Factor común en cada grupo: $2x^2(x-3)+5(x-3)$.
+> Factor común $(x-3)$: $(x-3)(2x^2+5)$.
+OJO: cuando el factor común es un término completo queda un 1: $x^2+x=x(x+1)$.
+E: $12x^3y-8x^2y^2$ || $4x^2y(3x-2y)$ || eq(12*x**3*y-8*x**2*y**2,4*x**2*y*(3*x-2*y))
+E: $x^3+2x^2+3x+6$ || $(x+2)(x^2+3)$ || eq(x**3+2*x**2+3*x+6,(x+2)*(x**2+3))
+E: $x^2e^{x}-4xe^{x}$ || $xe^{x}(x-4)$. Este aparece todo el tiempo al derivar || eq(x**2*exp(x)-4*x*exp(x),x*exp(x)*(x-4))
+## ★ Factorización: trinomios y diferencia de cuadrados
+- $x^2+bx+c$: busca dos números que **sumen** $b$ y **multipliquen** $c$.
+- $ax^2+bx+c$: busca dos números que sumen $b$ y multipliquen $ac$; parte el término del medio y agrupa.
+- $a^2-b^2=(a+b)(a-b)$.
+EJ: Factoriza $6x^2+x-2$.
+> $ac=-12$. Suman 1 y multiplican $-12$: $4$ y $-3$.
+> $6x^2+4x-3x-2$.
+> $2x(3x+2)-1(3x+2)=(3x+2)(2x-1)$.
+OJO: $x^2+9$ no se factoriza en los reales. La suma de cuadrados no tiene fórmula real.
+E: $x^2-7x+12$ || $(x-3)(x-4)$ || eq(x**2-7*x+12,(x-3)*(x-4))
+E: $x^4-16$ || $(x^2+4)(x+2)(x-2)$ || eq(x**4-16,(x**2+4)*(x+2)*(x-2))
+E: $2x^2+7x+3$ || $(2x+1)(x+3)$ || eq(2*x**2+7*x+3,(2*x+1)*(x+3))
+## Suma y diferencia de cubos
+$$a^3+b^3=(a+b)(a^2-ab+b^2)\qquad a^3-b^3=(a-b)(a^2+ab+b^2)$$
+Truco para los signos: **igual, opuesto, positivo**. El primero copia el signo del problema, el segundo es el contrario y el último siempre es más.
+EJ: Factoriza $8x^3-27$.
+> $a=2x$ y $b=3$.
+> $(2x-3)(4x^2+6x+9)$.
+OJO: el trinomio lleva $ab$, no $2ab$. No es un cuadrado perfecto y no se factoriza más en los reales.
+E: $x^3+64$ || $(x+4)(x^2-4x+16)$ || eq(x**3+64,(x+4)*(x**2-4*x+16))
+E: $1-y^3$ || $(1-y)(1+y+y^2)$ || eq(1-y**3,(1-y)*(1+y+y**2))
+E: $2x^4-16x$ || $2x(x-2)(x^2+2x+4)$ || eq(2*x**4-16*x,2*x*(x-2)*(x**2+2*x+4))
+## División de polinomios y división sintética
+Se divide como con números: divide los términos principales, multiplica, resta y repite. El resultado es
+$$\frac{P(x)}{D(x)}=Q(x)+\frac{R(x)}{D(x)}$$
+Si el divisor es $x-r$, la **división sintética** lo hace solo con coeficientes: baja el primero, multiplica por $r$, suma, y repite. El último número es el residuo.
+EJ: Divide $2x^3-3x^2+4$ entre $x-2$.
+> Coeficientes: $2,\,-3,\,0,\,4$ (el 0 es por la $x$ que falta), con $r=2$.
+> Baja 2; $-3+4=1$; $0+2=2$; $4+4=8$.
+> Cociente $2x^2+x+2$, residuo $8$.
+OJO: si falta una potencia, pon un 0 en su lugar. Y con $x+3$ se usa $r=-3$.
+E: $(x^3-1)\div(x-1)$ || $x^2+x+1$, residuo 0 || eq((x**3-1),(x-1)*(x**2+x+1))
+E: $(x^3+2x^2-5x+1)\div(x+3)$ || Cociente $x^2-x-2$, residuo $7$ || eq(x**3+2*x**2-5*x+1,(x+3)*(x**2-x-2)+7)
+E: Escribe $\dfrac{x^2+1}{x+1}$ como polinomio más fracción || $x-1+\frac{2}{x+1}$ || eq((x**2+1)/(x+1),x-1+2/(x+1))
+## ★ Teorema del residuo y raíces racionales
+- **Teorema del residuo:** el residuo de dividir $P(x)$ entre $x-r$ es $P(r)$.
+- **Teorema del factor:** si $P(r)=0$, entonces $x-r$ es factor.
+- **Raíces racionales:** con coeficientes enteros, las candidatas son $\pm\frac{\text{divisor del término independiente}}{\text{divisor del coeficiente principal}}$.
+
+En ecuaciones diferenciales lo usarás para resolver polinomios característicos de grado 3 o 4.
+EJ: Resuelve $x^3-4x^2+x+6=0$.
+> Candidatas: $\pm1,\pm2,\pm3,\pm6$.
+> $P(-1)=-1-4-1+6=0$: sirve.
+> División sintética con $-1$: $x^2-5x+6=(x-2)(x-3)$.
+> Raíces: $-1,\,2,\,3$.
+OJO: las candidatas son solo eso. Un polinomio puede no tener ninguna raíz racional, como $x^3-2$.
+E: Residuo de $x^{5}-2x+3$ entre $x-1$ || $P(1)=1-2+3=2$ || 1-2+3==2
+E: Resuelve $x^3-3x+2=0$ || $(x-1)^2(x+2)=0$: $x=1$ (doble) y $x=-2$ || eq(x**3-3*x+2,(x-1)**2*(x+2))
+E: Resuelve $x^3-6x^2+11x-6=0$ || $x=1,2,3$ || eq(x**3-6*x**2+11*x-6,(x-1)*(x-2)*(x-3))
+## ★ Fracciones algebraicas y fracciones complejas
+Funcionan igual que las numéricas. **Factoriza primero** y cancela solo factores, nunca sumandos.
+Una **fracción compleja** tiene fracciones dentro de fracciones. Lo más rápido es multiplicar arriba y abajo por el MCM de todos los denominadores pequeños.
+EJ: Simplifica $\dfrac{\frac1x-\frac12}{x-2}$.
+> Multiplica arriba y abajo por $2x$: $\frac{2-x}{2x(x-2)}$.
+> $2-x=-(x-2)$.
+> Resultado: $-\frac{1}{2x}$. Este cálculo es justo el de una derivada por definición.
+OJO: en $\frac{x+3}{3}$ no se cancelan los 3. El 3 de arriba está sumando.
+E: Simplifica $\dfrac{x^2-9}{x^2+5x+6}$ || $\frac{(x-3)(x+3)}{(x+2)(x+3)}=\frac{x-3}{x+2}$ || eq((x**2-9)/(x**2+5*x+6),(x-3)/(x+2))
+E: $\dfrac{2}{x-1}+\dfrac{3}{x+2}$ || $\frac{5x+1}{(x-1)(x+2)}$ || eq(2/(x-1)+3/(x+2),(5*x+1)/((x-1)*(x+2)))
+E: $\dfrac{1+\frac1x}{1-\frac1{x^2}}$ || $\frac{x^2+x}{x^2-1}=\frac{x}{x-1}$ || eq((1+1/x)/(1-1/x**2),x/(x-1))
+## Racionalización
+Racionalizar es quitar la raíz del denominador (o del numerador, como harás en límites).
+- Un solo término: multiplica por la misma raíz.
+- Dos términos: multiplica por el **conjugado**, para que aparezca $(a+b)(a-b)=a^2-b^2$.
+EJ: Racionaliza $\dfrac{4}{\sqrt5-1}$.
+> Conjugado: $\sqrt5+1$.
+> $\frac{4(\sqrt5+1)}{5-1}=\sqrt5+1$.
+OJO: multiplicar por la misma expresión no elimina la raíz si hay dos términos: $(\sqrt5-1)^2=6-2\sqrt5$.
+E: $\dfrac{6}{\sqrt3}$ || $2\sqrt3$ || eq(6/sqrt(3),2*sqrt(3))
+E: $\dfrac{1}{3+\sqrt2}$ || $\frac{3-\sqrt2}{7}$ || eq(1/(3+sqrt(2)),(3-sqrt(2))/7)
+E: Racionaliza el numerador de $\dfrac{\sqrt{x+4}-2}{x}$ || $\frac{x}{x(\sqrt{x+4}+2)}=\frac{1}{\sqrt{x+4}+2}$ || eq((x+4-4)/x,1)
+## Ecuaciones lineales
+La meta es dejar la incógnita sola haciendo **lo mismo a ambos lados**. Orden práctico: quita denominadores, abre paréntesis, junta las $x$ de un lado y despeja.
+EJ: Resuelve $\dfrac{x-1}{2}-\dfrac{x+2}{3}=1$.
+> Por 6: $3(x-1)-2(x+2)=6$.
+> $3x-3-2x-4=6$.
+> $x=13$.
+OJO: al quitar denominadores multiplica **todos** los términos, también el 1 de la derecha.
+E: $5x-3=2x+9$ || $x=4$ || 5*4-3==2*4+9
+E: $4(x-2)=3x+2(5-x)$ || $4x-8=x+10$, $x=6$ || 4*(6-2)==18+2*(5-6)
+E: $\dfrac{2x}{3}-\dfrac{x}{4}=5$ || $8x-3x=60$, $x=12$ || R(24,3)-3==5
+## ★ Despeje de variables en fórmulas
+Es la misma técnica, con letras. Si la variable aparece en varios términos: pásalos a un lado, **saca factor común** y divide.
+Al final de casi toda ecuación diferencial hay que despejar $y$.
+EJ: Despeja $y$ en $\dfrac{y}{1-y}=k$.
+> $y=k(1-y)=k-ky$.
+> $y+ky=k$.
+> $y(1+k)=k$, así $y=\dfrac{k}{1+k}$. Este despeje sale en el modelo logístico.
+OJO: al sacar raíz par aparecen dos signos: $y^2=a$ da $y=\pm\sqrt a$.
+E: Despeja $h$ en $V=\frac13\pi r^2h$ || $h=\frac{3V}{\pi r^2}$
+E: Despeja $x$ en $ax+b=cx+d$ || $x=\frac{d-b}{a-c}$, con $a\ne c$
+E: Despeja $y$ en $\dfrac{y-1}{y+1}=m$ || $y-1=my+m$, $y=\frac{1+m}{1-m}$ || eq((a-1)/(a+1),(a-1)/(a+1)) and eq(((1+b)/(1-b)-1)/((1+b)/(1-b)+1),b)
+## ★ Ecuaciones cuadráticas y fórmula general
+$$ax^2+bx+c=0\ \Rightarrow\ x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$$
+El **discriminante** $\Delta=b^2-4ac$ decide el tipo de raíces:
+- $\Delta>0$: dos reales distintas.
+- $\Delta=0$: una real doble.
+- $\Delta<0$: dos complejas conjugadas.
+
+Esos tres casos son los mismos tres casos de las ecuaciones diferenciales de segundo orden.
+EJ: Resuelve $2x^2-4x-3=0$.
+> $\Delta=16+24=40$.
+> $x=\frac{4\pm\sqrt{40}}{4}=\frac{4\pm2\sqrt{10}}{4}=1\pm\frac{\sqrt{10}}{2}$.
+OJO: no dividas entre $x$ para simplificar $x^2=5x$: pierdes la solución $x=0$.
+E: $x^2-5x=0$ || $x(x-5)=0$: $x=0$ o $x=5$
+E: $x^2-6x+7=0$ || $x=3\pm\sqrt2$ || eq((3+sqrt(2))**2-6*(3+sqrt(2))+7,0)
+E: ¿Para qué $k$ tiene $x^2+kx+9=0$ una raíz doble? || $k^2-36=0$: $k=\pm6$ || 36-36==0
+## ★ Completar el cuadrado
+Convierte cualquier trinomio en un cuadrado más una constante:
+$$x^2+bx+c=\left(x+\frac b2\right)^2+c-\frac{b^2}{4}$$
+Receta: toma la **mitad** del coeficiente de $x$, elévala al cuadrado, súmala y réstala. Es imprescindible para transformadas inversas de Laplace e integrales con arcotangente.
+EJ: Completa el cuadrado en $2x^2+12x+5$.
+> Saca el 2 de los términos con $x$: $2(x^2+6x)+5$.
+> Mitad de 6 al cuadrado: 9. $2(x^2+6x+9-9)+5$.
+> $2(x+3)^2-18+5=2(x+3)^2-13$.
+OJO: el $-9$ sale del paréntesis multiplicado por el 2.
+E: $x^2-8x+20$ || $(x-4)^2+4$ || eq(x**2-8*x+20,(x-4)**2+4)
+E: $x^2+3x$ || $\left(x+\frac32\right)^2-\frac94$ || eq(x**2+3*x,(x+R(3,2))**2-R(9,4))
+E: $s^2+4s+13$ || $(s+2)^2+9$. Es la forma que pide Laplace || eq(s**2+4*s+13,(s+2)**2+9)
+## Ecuaciones con radicales y racionales
+- **Radicales:** aísla la raíz y eleva al cuadrado. Elevar puede crear soluciones falsas: **verifica siempre** en la original.
+- **Racionales:** multiplica por el MCM de los denominadores y descarta lo que haga cero algún denominador.
+EJ: Resuelve $\sqrt{x+7}=x+1$.
+> $x+7=x^2+2x+1$.
+> $x^2+x-6=0$: $x=2$ o $x=-3$.
+> Verifica: $\sqrt9=3$ sí. Con $-3$: $\sqrt4=2\neq-2$, se descarta.
+> Solución: $x=2$.
+OJO: sin la verificación habrías entregado una respuesta falsa.
+E: $\sqrt{2x-1}=5$ || $x=13$ || sqrt(2*13-1)==5
+E: $\dfrac{3}{x}+\dfrac{1}{2}=2$ || $\frac3x=\frac32$, $x=2$ || R(3,2)+R(1,2)==2
+E: $\dfrac{x}{x-2}=\dfrac{2}{x-2}$ || Daría $x=2$, que anula el denominador: no tiene solución
+## Desigualdades lineales, cuadráticas y racionales
+- Lineales: como una ecuación, pero al multiplicar o dividir por un **negativo** se invierte el signo.
+- Cuadráticas y racionales: deja cero a un lado, factoriza, ubica los puntos donde cada factor vale cero y haz un **análisis de signos** por intervalos.
+
+Esta tabla de signos es la misma que usarás para saber dónde crece una función.
+EJ: Resuelve $\dfrac{x-1}{x+2}\ge0$.
+> Puntos críticos: $1$ y $-2$.
+> Signos: positivo en $(-\infty,-2)$, negativo en $(-2,1)$, positivo en $(1,\infty)$.
+> El 1 se incluye; el $-2$ no, porque anula el denominador.
+> $(-\infty,-2)\cup[1,\infty)$.
+OJO: no multipliques en cruz por $x+2$: no sabes su signo.
+E: $3-2x<7$ || $-2x<4$, $x>-2$
+E: $x^2-x-6<0$ || $(x-3)(x+2)<0$: $(-2,3)$ || solveset(x**2-x-6<0,x,S.Reals)==Interval.open(-2,3)
+E: $\dfrac{x}{x-3}\le0$ || $[0,3)$ || solveset(x/(x-3)<=0,x,S.Reals)==Interval.Ropen(0,3)
+## Ecuaciones y desigualdades con valor absoluto
+Para $a>0$:
+- $|u|=a \iff u=a$ o $u=-a$
+- $|u|<a \iff -a<u<a$ (cerca: un solo tramo)
+- $|u|>a \iff u<-a$ o $u>a$ (lejos: dos tramos)
+EJ: Resuelve $|2x-3|\le5$.
+> $-5\le2x-3\le5$.
+> $-2\le2x\le8$.
+> $-1\le x\le4$: $[-1,4]$.
+OJO: $|u|=-3$ no tiene solución. Una distancia no puede ser negativa.
+E: $|x-4|=7$ || $x=11$ o $x=-3$ || abs(11-4)==7 and abs(-3-4)==7
+E: $|3x+1|<2$ || $\left(-1,\frac13\right)$ || eq(3*R(1,3)+1,2) and 3*-1+1==-2
+E: $|5-x|>1$ || $x<4$ o $x>6$ || abs(5-4)==1 and abs(5-6)==1
+## ★ Sistemas de ecuaciones 2x2 y 3x3
+- **Sustitución:** despeja una variable y reemplaza.
+- **Eliminación:** suma múltiplos de las ecuaciones para que una variable desaparezca. En 3x3, elimina la misma variable dos veces y queda un 2x2.
+
+Puede haber una solución, ninguna (contradicción, como $0=5$) o infinitas (identidad, como $0=0$).
+EJ: Resuelve $\begin{cases}x+y+z=6\\2x-y+z=3\\x+2y-z=2\end{cases}$
+> Ec. 1 + ec. 3: $2x+3y=8$.
+> Ec. 2 + ec. 3: $3x+y=5$, así $y=5-3x$.
+> $2x+15-9x=8$, $x=1$, $y=2$.
+> $z=6-1-2=3$.
+OJO: comprueba en las **tres** ecuaciones, no solo en la primera.
+E: $\begin{cases}2x+y=7\\x-y=2\end{cases}$ || Suma: $3x=9$; $x=3$, $y=1$ || 2*3+1==7 and 3-1==2
+E: $\begin{cases}3x-2y=4\\6x-4y=8\end{cases}$ || La segunda es el doble de la primera: infinitas soluciones, $y=\frac{3x-4}{2}$
+E: $\begin{cases}x+y=3\\y+z=5\\x+z=4\end{cases}$ || Suma todo: $x+y+z=6$; $x=1$, $y=2$, $z=3$ || 1+2==3 and 2+3==5 and 1+3==4
+## ★ Fracciones parciales
+Es descomponer una fracción en suma de fracciones simples. Requisito: grado del numerador **menor** que el del denominador (si no, divide primero).
+- Factor $(x-r)$: aporta $\frac{A}{x-r}$.
+- Factor $(x-r)^2$: aporta $\frac{A}{x-r}+\frac{B}{(x-r)^2}$.
+- Factor cuadrático irreducible: aporta $\frac{Ax+B}{x^2+px+q}$.
+
+Lo usarás en integrales y en **todas** las transformadas inversas de Laplace.
+EJ: Descompón $\dfrac{5x-1}{(x-2)(x+1)}$.
+> $5x-1=A(x+1)+B(x-2)$.
+> Con $x=2$: $9=3A$, $A=3$.
+> Con $x=-1$: $-6=-3B$, $B=2$.
+> $\frac{3}{x-2}+\frac{2}{x+1}$.
+OJO: con un cuadrático irreducible el numerador es $Ax+B$, no solo $A$.
+E: $\dfrac{1}{x(x+1)}$ || $\frac1x-\frac1{x+1}$ || eq(1/(x*(x+1)),1/x-1/(x+1))
+E: $\dfrac{2x+3}{(x+1)^2}$ || $\frac{2}{x+1}+\frac{1}{(x+1)^2}$ || eq((2*x+3)/(x+1)**2,2/(x+1)+1/(x+1)**2)
+E: $\dfrac{x+4}{x(x^2+4)}$ || $\frac1x+\frac{-x+1}{x^2+4}$ || eq((x+4)/(x*(x**2+4)),1/x+(1-x)/(x**2+4))
+## ★ Números complejos: operaciones y forma a+bi
+Se define $i^2=-1$. Un complejo $z=a+bi$ tiene parte real $a$ e imaginaria $b$.
+- Suma: por partes. Producto: como polinomios, cambiando $i^2$ por $-1$.
+- **Conjugado:** $\bar z=a-bi$, y $z\bar z=a^2+b^2$.
+- División: multiplica arriba y abajo por el conjugado del denominador.
+EJ: Escribe $\dfrac{3+2i}{1-i}$ en la forma $a+bi$.
+> Por $\frac{1+i}{1+i}$: $\frac{(3+2i)(1+i)}{2}$.
+> $3+3i+2i+2i^2=1+5i$.
+> $\frac12+\frac52i$.
+OJO: $\sqrt{-4}\,\sqrt{-9}=2i\cdot3i=-6$, no $\sqrt{36}=6$.
+E: $(2-3i)(4+i)$ || $8+2i-12i+3=11-10i$ || eq((2-3*I)*(4+I),11-10*I)
+E: $i^{27}$ || $27=4\cdot6+3$, $i^3=-i$ || I**27==-I
+E: Resuelve $x^2+2x+5=0$ || $x=\frac{-2\pm\sqrt{-16}}{2}=-1\pm2i$ || eq((-1+2*I)**2+2*(-1+2*I)+5,0)
+## ★ Sumatorias y factorial
+$$\sum_{k=1}^{n}a_k=a_1+a_2+\cdots+a_n\qquad n!=n(n-1)\cdots2\cdot1,\quad 0!=1$$
+- Las constantes salen: $\sum c\,a_k=c\sum a_k$. Y la suma se reparte.
+- $\sum_{k=1}^n k=\frac{n(n+1)}{2}$ y $\sum_{k=1}^n k^2=\frac{n(n+1)(2n+1)}{6}$.
+
+Practica **correr el índice**: $\sum_{n=2}^\infty a_n x^{n-2}=\sum_{n=0}^\infty a_{n+2}x^{n}$. Es la clave de las soluciones por series.
+EJ: Simplifica $\dfrac{(n+2)!}{n!}$ y calcula $\sum_{k=1}^{20}(2k+1)$.
+> $(n+2)!=(n+2)(n+1)\,n!$, el cociente es $(n+2)(n+1)$.
+> $2\cdot\frac{20\cdot21}{2}+20=440$.
+OJO: $(2n)!\neq2\,n!$. Con $n=2$: $24$ contra $4$.
+E: $\sum_{k=1}^{4}k^2$ || $1+4+9+16=30$ || 1+4+9+16==30
+E: Simplifica $\dfrac{(n+1)!}{(n-1)!}$ || $n(n+1)$ || factorial(6)/factorial(4)==30
+E: Reescribe $\sum_{n=1}^{\infty}n\,a_nx^{n-1}$ para que diga $x^n$ || Cambia $n$ por $n+1$: $\sum_{n=0}^{\infty}(n+1)a_{n+1}x^{n}$
+## Binomio de Newton
+$$(a+b)^n=\sum_{k=0}^{n}\binom nk a^{n-k}b^k\qquad \binom nk=\frac{n!}{k!\,(n-k)!}$$
+Los coeficientes son las filas del **triángulo de Pascal**: 1; 1 1; 1 2 1; 1 3 3 1; 1 4 6 4 1…
+EJ: Desarrolla $(x+2)^4$.
+> Coeficientes: $1,4,6,4,1$.
+> $x^4+4x^3(2)+6x^2(4)+4x(8)+16$.
+> $x^4+8x^3+24x^2+32x+16$.
+OJO: el 2 también se eleva en cada término.
+E: $\binom{6}{2}$ || $\frac{6\cdot5}{2}=15$ || binomial(6,2)==15
+E: $(x-1)^5$ || $x^5-5x^4+10x^3-10x^2+5x-1$ || eq((x-1)**5,x**5-5*x**4+10*x**3-10*x**2+5*x-1)
+E: Coeficiente de $x^3$ en $(x+3)^5$ || $\binom52\cdot3^2=90$ || Poly((x+3)**5,x).coeff_monomial(x**3)==90

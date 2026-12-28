@@ -1,0 +1,302 @@
+# Cálculo diferencial | La matemática del cambio. Una ecuación diferencial es una ecuación donde la incógnita aparece derivada: aquí aprendes a leerla.
+## Límites: idea intuitiva y gráfica
+$\lim_{x\to a}f(x)=L$ quiere decir que $f(x)$ se acerca a $L$ tanto como quieras cuando $x$ se acerca a $a$, **sin importar qué pasa en $a$**. La función puede ni estar definida ahí.
+G: (x**2-1)/(x-1) | -2,4,-1,5 | $\frac{x^2-1}{x-1}$ se acerca a 2 en $x=1$, aunque ahí hay un hueco
+EJ: Estima $\lim_{x\to1}\dfrac{x^2-1}{x-1}$ con valores cercanos.
+> $x=0.9$: $1.9$. $x=0.99$: $1.99$.
+> $x=1.1$: $2.1$. $x=1.01$: $2.01$.
+> El límite es 2.
+OJO: el límite y el valor de la función son preguntas distintas.
+E: $\lim_{x\to3}(2x-1)$ || $5$ || limit(2*x-1,x,3)==5
+E: Si $f(2)=7$ pero cerca de 2 la función se acerca a 4, ¿cuánto vale el límite en 2? || $4$. El valor $f(2)$ no influye
+E: ¿Existe $\lim_{x\to0}\operatorname{sen}\frac1x$? || No: oscila entre $-1$ y $1$ sin acercarse a nada
+## Límites laterales
+- $\lim_{x\to a^-}$: acercándose por la izquierda.
+- $\lim_{x\to a^+}$: por la derecha.
+
+El límite existe **si y solo si** ambos existen y son iguales. Son obligatorios en funciones a trozos y con valor absoluto.
+EJ: Halla $\lim_{x\to0}\dfrac{|x|}x$.
+> Derecha: $\frac xx=1$.
+> Izquierda: $\frac{-x}x=-1$.
+> Son distintos: el límite no existe.
+G: x/abs(x) | -3,3,-2,2 | $\frac{|x|}{x}$ salta de $-1$ a $1$
+OJO: $a^-$ no significa número negativo, sino un poco menor que $a$.
+E: $f(x)=\begin{cases}x+1&x<2\\x^2-1&x\ge2\end{cases}$. Halla $\lim_{x\to2}f$ || Izquierda 3, derecha 3: vale $3$ || 2+1==3 and 4-1==3
+E: $\lim_{x\to3^-}\dfrac{|x-3|}{x-3}$ || $-1$
+E: ¿Para qué $k$ existe el límite en 1 de $\begin{cases}kx+2&x<1\\5x&x\ge1\end{cases}$? || $k+2=5$: $k=3$ || 3+2==5
+## Límites algebraicos (factorizar, racionalizar)
+Primero **sustituye**. Si da un número, listo. Si da $\frac00$ es indeterminado y hay que transformar:
+- Factorizar y cancelar.
+- Racionalizar si hay raíces.
+- Juntar fracciones.
+EJ: Halla $\lim_{x\to0}\dfrac{\sqrt{x+9}-3}{x}$.
+> Sustituir da $\frac00$.
+> Por el conjugado: $\frac{x}{x(\sqrt{x+9}+3)}=\frac1{\sqrt{x+9}+3}$.
+> En $x=0$: $\frac16$.
+OJO: escribe $\lim$ en cada paso hasta que sustituyas.
+E: $\lim_{x\to2}\dfrac{x^2-4}{x-2}$ || $x+2\to4$ || limit((x**2-4)/(x-2),x,2)==4
+E: $\lim_{x\to3}\dfrac{x^2-5x+6}{x^2-9}$ || $\frac{x-2}{x+3}\to\frac16$ || limit((x**2-5*x+6)/(x**2-9),x,3)==R(1,6)
+E: $\lim_{h\to0}\dfrac{(2+h)^2-4}h$ || $4+h\to4$. Es la derivada de $x^2$ en 2 || limit(((2+x)**2-4)/x,x,0)==4
+## Límites trigonométricos
+$$\lim_{x\to0}\frac{\operatorname{sen}x}x=1\qquad \lim_{x\to0}\frac{1-\cos x}x=0$$
+La clave es que el argumento del seno y el denominador sean **idénticos**. Si no lo son, multiplica y divide.
+EJ: Halla $\lim_{x\to0}\dfrac{\operatorname{sen}5x}{2x}$.
+> $\frac52\cdot\frac{\operatorname{sen}5x}{5x}$.
+> $\frac52\cdot1=\frac52$.
+OJO: solo vale con $x$ en radianes y tendiendo a 0. $\lim_{x\to\infty}\frac{\operatorname{sen}x}x=0$.
+E: $\lim_{x\to0}\dfrac{\tan x}x$ || $\frac{\operatorname{sen}x}x\cdot\frac1{\cos x}\to1$ || limit(tan(x)/x,x,0)==1
+E: $\lim_{x\to0}\dfrac{\operatorname{sen}3x}{\operatorname{sen}7x}$ || $\frac37$ || limit(sin(3*x)/sin(7*x),x,0)==R(3,7)
+E: $\lim_{x\to0}\dfrac{1-\cos x}{x^2}$ || Por el conjugado: $\frac{\operatorname{sen}^2x}{x^2(1+\cos x)}\to\frac12$ || limit((1-cos(x))/x**2,x,0)==R(1,2)
+## ★ Límites infinitos y al infinito
+- **Infinito:** $\frac{c}{0}$ con $c\neq0$ da $\pm\infty$. Mira el signo por cada lado. Hay asíntota vertical.
+- **Al infinito:** en racionales divide todo entre la mayor potencia del denominador. $\frac1{x^n}\to0$.
+- **Jerarquía** cuando $x\to\infty$: $\ln x\ll x^n\ll e^x$.
+EJ: Halla $\lim_{x\to\infty}\dfrac{3x^2-x}{2x^2+5}$.
+> Divide entre $x^2$: $\frac{3-\frac1x}{2+\frac5{x^2}}$.
+> $\frac32$.
+OJO: $\infty-\infty$ no es 0. Es indeterminado y hay que transformarlo.
+E: $\lim_{x\to2^+}\dfrac{1}{x-2}$ || $+\infty$ || limit(1/(x-2),x,2,'+')==oo
+E: $\lim_{x\to\infty}\dfrac{x+1}{x^2}$ || $0$ || limit((x+1)/x**2,x,oo)==0
+E: $\lim_{x\to\infty}x^3e^{-x}$ || $0$: la exponencial gana. Lo usarás en Laplace || limit(x**3*exp(-x),x,oo)==0
+## ★ Continuidad y tipos de discontinuidad
+$f$ es continua en $a$ si se cumplen tres cosas: $f(a)$ existe, $\lim_{x\to a}f(x)$ existe, y son **iguales**.
+- **Removible:** el límite existe pero no coincide con $f(a)$ (un hueco).
+- **De salto:** los laterales son finitos y distintos.
+- **Infinita:** hay asíntota vertical.
+
+**Valor intermedio:** si $f$ es continua en $[a,b]$ y $f(a)$, $f(b)$ tienen signos contrarios, hay una raíz entre ellos.
+EJ: ¿Dónde es discontinua $\dfrac{x-1}{x^2-1}$ y de qué tipo?
+> $\frac{x-1}{(x-1)(x+1)}$: problemas en $1$ y $-1$.
+> En 1 el límite es $\frac12$: removible.
+> En $-1$: infinita.
+OJO: que no haya asíntota no garantiza continuidad. Mira también los saltos.
+E: Halla $c$ para que $\begin{cases}x^2+c&x\le1\\4x&x>1\end{cases}$ sea continua || $1+c=4$: $c=3$
+E: Prueba que $x^3+x-1=0$ tiene raíz en $(0,1)$ || $f(0)=-1<0$ y $f(1)=1>0$; es continua, hay raíz
+E: Tipo de discontinuidad del escalón $u(t-2)$ en $t=2$ || De salto
+## Derivada por definición
+$$f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h$$
+Es la pendiente de la recta que une dos puntos de la curva cuando los puntos se juntan. Receta: escribe $f(x+h)$, resta $f(x)$, saca factor $h$, cancela y haz $h\to0$.
+EJ: Deriva $f(x)=x^2-3x$ por definición.
+> $f(x+h)-f(x)=2xh+h^2-3h$.
+> Entre $h$: $2x+h-3$.
+> $f'(x)=2x-3$.
+OJO: si $h$ no se cancela, hay un error de álgebra atrás. Casi siempre es un signo.
+E: Deriva $5x+2$ por definición || $\frac{5h}h=5$
+E: Deriva $\dfrac1x$ por definición || $\frac{-h}{h\,x(x+h)}\to-\frac1{x^2}$ || diff(1/x,x)==-1/x**2
+E: Deriva $\sqrt x$ por definición || $\frac1{\sqrt{x+h}+\sqrt x}\to\frac1{2\sqrt x}$ || eq(diff(sqrt(x),x),1/(2*sqrt(x)))
+## ★ Derivada como pendiente y razón de cambio
+$f'(a)$ se lee de tres maneras equivalentes:
+- pendiente de la recta tangente en $x=a$;
+- velocidad instantánea de cambio de $f$;
+- en física: si $s(t)$ es posición, $s'=v$ y $v'=a$.
+
+$f'>0$: crece. $f'<0$: decrece. Se escribe $f'(x)$, $\frac{dy}{dx}$ o $y'$, y las **unidades** son las de $y$ entre las de $x$.
+F: tangente
+EJ: Una pelota tiene altura $s(t)=20t-5t^2$ m. ¿Cuándo llega arriba?
+> $v(t)=20-10t$.
+> $v=0$ en $t=2$ s.
+> $s(2)=20$ m.
+OJO: hay continuas que no son derivables: $|x|$ en 0 tiene un pico.
+E: Traduce a una ecuación: "la población crece a una razón proporcional a su tamaño" || $\frac{dP}{dt}=kP$. Acabas de escribir una ecuación diferencial
+E: Con $s(t)=t^3-3t$, halla velocidad y aceleración en $t=2$ || $v=3t^2-3=9$, $a=6t=12$ || 3*4-3==9
+E: Si $C(q)$ es costo en pesos y $q$ kilos, ¿qué unidades tiene $C'(q)$? || Pesos por kilo (costo marginal)
+## ★ Reglas: potencia, producto y cociente
+$$(x^n)'=nx^{n-1}\qquad (cf)'=cf'\qquad (f+g)'=f'+g'$$
+$$(fg)'=f'g+fg'\qquad \left(\frac fg\right)'=\frac{f'g-fg'}{g^2}$$
+Reescribe raíces y fracciones como potencias antes de derivar: $\frac{3}{x^2}=3x^{-2}$.
+EJ: Deriva $y=\dfrac{x^2+1}{x-3}$.
+> $f'g=2x(x-3)$ y $fg'=x^2+1$.
+> $y'=\frac{2x^2-6x-x^2-1}{(x-3)^2}=\frac{x^2-6x-1}{(x-3)^2}$.
+OJO: $(fg)'\neq f'g'$. Y en el cociente el orden de la resta importa.
+E: $y=4x^3-\sqrt x+\dfrac2x$ || $12x^2-\frac1{2\sqrt x}-\frac2{x^2}$ || eq(diff(4*x**3-sqrt(x)+2/x,x),12*x**2-1/(2*sqrt(x))-2/x**2)
+E: $y=(x^2+1)(x^3-2)$ || $5x^4+3x^2-4x$ || eq(diff((x**2+1)*(x**3-2),x),5*x**4+3*x**2-4*x)
+E: $y=\dfrac{x}{x^2+1}$ || $\frac{1-x^2}{(x^2+1)^2}$ || eq(diff(x/(x**2+1),x),(1-x**2)/(x**2+1)**2)
+## ★ Regla de la cadena
+Para derivar una función dentro de otra: deriva la de **afuera** dejando el interior intacto, y multiplica por la derivada de lo de **adentro**.
+$$\big[f(g(x))\big]'=f'(g(x))\cdot g'(x)\qquad \frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$$
+Es la regla más usada de todo el curso.
+EJ: Deriva $y=(3x^2-1)^5$.
+> Afuera: $5(3x^2-1)^4$.
+> Adentro: $6x$.
+> $y'=30x(3x^2-1)^4$.
+OJO: el error clásico es olvidar la derivada interna. Pregúntate siempre: ¿y lo de adentro?
+E: $y=\sqrt{x^2+4}$ || $\frac{x}{\sqrt{x^2+4}}$ || eq(diff(sqrt(x**2+4),x),x/sqrt(x**2+4))
+E: $y=\dfrac1{(2x+1)^3}$ || $-\frac6{(2x+1)^4}$ || eq(diff((2*x+1)**-3,x),-6/(2*x+1)**4)
+E: $y=x(1-x)^4$ || $(1-x)^4-4x(1-x)^3=(1-x)^3(1-5x)$ || eq(diff(x*(1-x)**4,x),(1-x)**3*(1-5*x))
+## ★ Derivadas trigonométricas e inversas
+| $f$ | $f'$ | $f$ | $f'$ |
+| $\operatorname{sen}x$ | $\cos x$ | $\cos x$ | $-\operatorname{sen}x$ |
+| $\tan x$ | $\sec^2x$ | $\cot x$ | $-\csc^2x$ |
+| $\sec x$ | $\sec x\tan x$ | $\csc x$ | $-\csc x\cot x$ |
+| $\arcsin x$ | $\frac1{\sqrt{1-x^2}}$ | $\arctan x$ | $\frac1{1+x^2}$ |
+
+Las que empiezan por "co" llevan signo menos.
+EJ: Deriva $y=\operatorname{sen}^2(3x)$.
+> Es $(\operatorname{sen}3x)^2$: tres capas.
+> $2\operatorname{sen}3x\cdot\cos3x\cdot3$.
+> $6\operatorname{sen}3x\cos3x=3\operatorname{sen}6x$.
+OJO: $\operatorname{sen}(x^2)$ y $\operatorname{sen}^2x$ tienen derivadas distintas.
+E: $y=x^2\cos x$ || $2x\cos x-x^2\operatorname{sen}x$ || eq(diff(x**2*cos(x),x),2*x*cos(x)-x**2*sin(x))
+E: $y=\tan(5x)$ || $5\sec^25x$ || eq(diff(tan(5*x),x),5/cos(5*x)**2)
+E: $y=\arctan(2x)$ || $\frac2{1+4x^2}$ || eq(diff(atan(2*x),x),2/(1+4*x**2))
+## ★ Derivadas exponenciales y logarítmicas
+$$(e^u)'=e^u\,u'\qquad (\ln u)'=\frac{u'}u\qquad (a^x)'=a^x\ln a\qquad (\log_ax)'=\frac1{x\ln a}$$
+Antes de derivar un logaritmo, **expándelo** con sus propiedades: ahorra mucho trabajo.
+EJ: Deriva $y=x\,e^{-2x}$.
+> Producto: $1\cdot e^{-2x}+x\cdot(-2)e^{-2x}$.
+> $y'=e^{-2x}(1-2x)$.
+OJO: la regla de la potencia no aplica a $e^x$: su derivada no es $xe^{x-1}$.
+E: $y=e^{x^2}$ || $2xe^{x^2}$ || eq(diff(exp(x**2),x),2*x*exp(x**2))
+E: $y=\ln(x^2+1)$ || $\frac{2x}{x^2+1}$ || eq(diff(log(x**2+1),x),2*x/(x**2+1))
+E: $y=e^{-x}(\cos2x+\operatorname{sen}2x)$ || $e^{-x}(\cos2x-3\operatorname{sen}2x)$ || eq(diff(exp(-x)*(cos(2*x)+sin(2*x)),x),exp(-x)*(cos(2*x)-3*sin(2*x)))
+## ★ Derivación implícita
+Cuando $y$ no está despejada, deriva ambos lados respecto a $x$ recordando que $y$ **depende de $x$**: cada vez que derives algo con $y$, multiplica por $y'$. Luego despeja $y'$.
+Muchas ecuaciones diferenciales dejan la solución en forma implícita, y así se comprueban.
+EJ: Halla $y'$ si $x^2+xy+y^2=7$.
+> $2x+(y+xy')+2yy'=0$.
+> $y'(x+2y)=-2x-y$.
+> $y'=-\frac{2x+y}{x+2y}$.
+OJO: $xy$ es un **producto**: su derivada es $y+xy'$.
+E: $x^2+y^2=25$, pendiente en $(3,4)$ || $y'=-\frac xy=-\frac34$
+E: $y^3+y=x$ || $y'=\frac1{3y^2+1}$
+E: $e^{y}=x+y$ || $e^yy'=1+y'$: $y'=\frac1{e^y-1}$
+## Derivación logarítmica
+Sirve para $f(x)^{g(x)}$ y para productos y cocientes largos: aplica $\ln$, expande, deriva implícitamente y multiplica por $y$.
+EJ: Deriva $y=x^x$ con $x>0$.
+> $\ln y=x\ln x$.
+> $\frac{y'}y=\ln x+1$.
+> $y'=x^x(\ln x+1)$.
+OJO: $x^x$ no es potencia ($n$ fijo) ni exponencial (base fija). Ninguna regla directa sirve.
+E: $y=x^{\operatorname{sen}x}$ || $x^{\operatorname{sen}x}\left(\cos x\ln x+\frac{\operatorname{sen}x}x\right)$ || eq(diff(x**sin(x),x)/x**sin(x),cos(x)*log(x)+sin(x)/x)
+E: $y=\dfrac{(x+1)^3}{\sqrt{x-2}}$ || $y\left(\frac3{x+1}-\frac1{2(x-2)}\right)$ || eq(diff((x+1)**3/sqrt(x-2),x)*sqrt(x-2)/(x+1)**3,3/(x+1)-1/(2*(x-2)))
+E: $y=(2x)^{x}$ || $(2x)^x(\ln2x+1)$ || near(diff((2*x)**x,x).subs(x,1.3),((2*x)**x*(log(2*x)+1)).subs(x,1.3))
+## ★ Derivadas de orden superior
+$y''$ es la derivada de $y'$, y así sucesivamente: $\frac{d^2y}{dx^2}$, $y'''$, $y^{(4)}$. En física, $y''$ es la aceleración; en gráficas, la concavidad.
+En ecuaciones diferenciales el **orden** es el de la derivada más alta, y verificar una solución es derivar y reemplazar.
+EJ: Verifica que $y=e^{2x}$ cumple $y''-y'-2y=0$.
+> $y'=2e^{2x}$, $y''=4e^{2x}$.
+> $4e^{2x}-2e^{2x}-2e^{2x}=0$. Cumple.
+OJO: $\frac{d^2y}{dx^2}$ no es $\left(\frac{dy}{dx}\right)^2$.
+E: $y''$ de $y=x^4-3x^2$ || $12x^2-6$ || eq(diff(x**4-3*x**2,x,2),12*x**2-6)
+E: Verifica que $y=\operatorname{sen}3x$ cumple $y''+9y=0$ || $y''=-9\operatorname{sen}3x$; suma 0 || eq(diff(sin(3*x),x,2)+9*sin(3*x),0)
+E: $y''$ de $y=xe^x$ || $e^x(x+2)$ || eq(diff(x*exp(x),x,2),exp(x)*(x+2))
+## Rectas tangente y normal
+En $(a,f(a))$:
+$$\text{tangente: }y-f(a)=f'(a)(x-a)\qquad \text{normal: pendiente }-\frac1{f'(a)}$$
+EJ: Tangente y normal a $y=x^2$ en $x=1$.
+> Punto $(1,1)$, $y'=2x=2$.
+> Tangente: $y=2x-1$.
+> Normal: $y-1=-\frac12(x-1)$.
+G: x**2; 2*x-1 | -2,3,-2,5 | $y=x^2$ y su tangente en $(1,1)$
+OJO: evalúa la derivada en el número **antes** de escribir la recta. $y=2x\cdot(x-1)$ no es una recta.
+E: Tangente a $y=e^x$ en $x=0$ || $y=x+1$
+E: ¿Dónde es horizontal la tangente de $y=x^3-3x$? || $3x^2-3=0$: $(1,-2)$ y $(-1,2)$ || 1-3==-2
+E: Tangente a $y=\ln x$ en $x=e$ || $y-1=\frac1e(x-e)$, es decir $y=\frac xe$
+## Razones de cambio relacionadas
+Varias cantidades cambian con el tiempo y están ligadas por una ecuación. Pasos:
+1. Dibuja y nombra las variables.
+2. Escribe la ecuación que las relaciona (geometría).
+3. Deriva **respecto a $t$**.
+4. Solo ahora reemplaza los datos del instante.
+EJ: Un globo esférico se infla a 100 cm³/s. ¿Qué tan rápido crece el radio cuando $r=5$ cm?
+> $V=\frac43\pi r^3$.
+> $\frac{dV}{dt}=4\pi r^2\frac{dr}{dt}$.
+> $100=100\pi\frac{dr}{dt}$, así $\frac{dr}{dt}=\frac1\pi$ cm/s.
+OJO: si reemplazas $r=5$ antes de derivar, la derivada da 0.
+E: Escalera de 13 m; el pie se aleja a 2 m/s. ¿Qué tan rápido baja la punta cuando el pie está a 5 m? || $x\dot x+y\dot y=0$ con $y=12$: $\dot y=-\frac56$ m/s || R(-5*2,12)==R(-5,6)
+E: El lado de un cuadrado crece a 3 cm/s. ¿Cómo cambia el área cuando mide 10 cm? || $2\cdot10\cdot3=60$ cm²/s
+E: Tanque cónico con $r=\frac h2$, entra agua a 2 m³/min. Halla $\dot h$ cuando $h=4$ || $V=\frac{\pi h^3}{12}$, $2=\frac{\pi h^2}4\dot h$: $\dot h=\frac1{2\pi}$ m/min || eq(pi*16/4*(1/(2*pi)),2)
+## ★ Linealización y diferenciales
+Cerca de $a$, la curva y su tangente casi se confunden:
+$$f(x)\approx f(a)+f'(a)(x-a)$$
+El **diferencial** es $dy=f'(x)\,dx$. Manejar $dy$ y $dx$ como piezas que se separan es la base de las variables separables, y el método de Euler es repetir esta aproximación.
+EJ: Estima $\sqrt{4.1}$.
+> $f(x)=\sqrt x$, $a=4$, $f'(4)=\frac14$.
+> $2+\frac14(0.1)=2.025$.
+> Valor real: $2.0248\ldots$
+OJO: solo es buena **cerca** de $a$.
+E: Linealiza $\operatorname{sen}x$ en 0 || $\operatorname{sen}x\approx x$. Se usa en el péndulo
+E: $dy$ si $y=x^3-x$ || $dy=(3x^2-1)\,dx$
+E: Estima $e^{0.05}$ || $1+0.05=1.05$ || near(exp(0.05),1.05,0.002)
+## Teorema de Rolle y del valor medio
+**Valor medio:** si $f$ es continua en $[a,b]$ y derivable en $(a,b)$, existe $c$ en $(a,b)$ con
+$$f'(c)=\frac{f(b)-f(a)}{b-a}$$
+En algún instante tu velocidad exacta fue igual a tu velocidad promedio. **Rolle** es el caso $f(a)=f(b)$: hay un punto con $f'(c)=0$.
+Consecuencia clave: si $f'=0$ en todo un intervalo, $f$ es constante. De ahí viene la $C$.
+EJ: Halla $c$ para $f(x)=x^2$ en $[1,4]$.
+> Pendiente media: $\frac{16-1}3=5$.
+> $2c=5$, $c=\frac52$.
+OJO: comprueba las hipótesis. $|x|$ en $[-1,1]$ no cumple, porque no es derivable en 0.
+E: $c$ de Rolle para $x^2-4x$ en $[0,4]$ || $2c-4=0$: $c=2$
+E: $c$ para $x^3$ en $[0,3]$ || $3c^2=9$: $c=\sqrt3$
+E: Un carro recorre 210 km en 2 h con límite 100 km/h. ¿Se pasó del límite? || Sí: en algún instante fue exactamente a 105 km/h
+## Máximos, mínimos y puntos críticos
+**Punto crítico:** donde $f'=0$ o $f'$ no existe (y $f$ sí).
+- **Primera derivada:** de $+$ a $-$ es máximo; de $-$ a $+$, mínimo; sin cambio, ninguno.
+- **Segunda derivada:** $f''(c)>0$ mínimo; $f''(c)<0$ máximo; $f''(c)=0$ no decide.
+- **Absolutos en $[a,b]$:** compara $f$ en los críticos **y en los extremos**.
+G: x**3-3*x | -2.6,2.6,-4,4 | $x^3-3x$: máximo en $(-1,2)$, mínimo en $(1,-2)$
+EJ: Extremos absolutos de $x^3-3x$ en $[0,3]$.
+> $3x^2-3=0$: $x=1$ (el $-1$ queda fuera).
+> $f(0)=0$, $f(1)=-2$, $f(3)=18$.
+> Mínimo $-2$, máximo $18$.
+OJO: $f'(c)=0$ no garantiza extremo: $x^3$ en 0.
+E: Críticos de $x^4-8x^2$ y su tipo || $x=0$ máximo local; $x=\pm2$ mínimos || diff(x**4-8*x**2,x).subs(x,2)==0
+E: Extremos absolutos de $x^2-4x+5$ en $[0,5]$ || Mínimo 1 en $x=2$; máximo 10 en $x=5$ || 4-8+5==1 and 25-20+5==10
+E: Extremo de $xe^{-x}$ || $e^{-x}(1-x)=0$: máximo $\frac1e$ en $x=1$ || diff(x*exp(-x),x).subs(x,1)==0
+## Concavidad y puntos de inflexión
+- $f''>0$: cóncava hacia **arriba** (como taza).
+- $f''<0$: cóncava hacia **abajo**.
+- **Inflexión:** punto donde la concavidad **cambia**.
+EJ: Analiza $f(x)=x^3-6x^2$.
+> $f''=6x-12$, cero en $x=2$.
+> Negativa antes, positiva después.
+> Inflexión en $(2,-16)$.
+OJO: $f''=0$ no basta. En $x^4$, $f''(0)=0$ y no hay inflexión.
+E: Inflexión de $x^3-3x$ || $(0,0)$
+E: ¿Dónde es cóncava hacia arriba $x^4-6x^2$? || $12x^2-12>0$: $|x|>1$ || eq(diff(x**4-6*x**2,x,2),12*x**2-12)
+E: Inflexión de $xe^{-x}$ || $e^{-x}(x-2)=0$: $x=2$ || eq(diff(x*exp(-x),x,2),exp(-x)*(x-2))
+## Trazado de curvas
+Lista completa para dibujar cualquier función:
+1. Dominio y cortes con los ejes.
+2. Simetría (par, impar).
+3. Asíntotas.
+4. $f'$: crece, decrece, extremos.
+5. $f''$: concavidad, inflexiones.
+6. Ubica los puntos y une.
+EJ: Traza $f(x)=\dfrac{x^2}{x^2-1}$.
+> Dominio $x\neq\pm1$, pasa por $(0,0)$, es par.
+> Asíntotas $x=\pm1$, $y=1$.
+> $f'=\frac{-2x}{(x^2-1)^2}$: crece si $x<0$, decrece si $x>0$. Máximo local en $(0,0)$.
+G: x**2/(x**2-1); 1 | -5,5,-5,6 | $\frac{x^2}{x^2-1}$ con su asíntota $y=1$
+OJO: haz una tabla de signos para $f'$ y otra para $f''$. Mezclarlas confunde.
+E: Intervalos donde crece $x^3-12x$ || $|x|>2$ || diff(x**3-12*x,x).subs(x,2)==0
+E: Describe la forma de $e^{-x^2}$ || Campana par, máximo $(0,1)$, asíntota $y=0$, inflexión en $\pm\frac{\sqrt2}2$ || eq(diff(exp(-x**2),x,2).subs(x,sqrt(2)/2),0)
+E: Asíntotas y extremos de $x+\frac1x$ || $x=0$, oblicua $y=x$; mínimo $(1,2)$, máximo $(-1,-2)$ || diff(x+1/x,x).subs(x,1)==0
+## Optimización
+1. Escribe lo que quieres maximizar o minimizar.
+2. Usa la condición del problema para dejarlo en **una sola variable**.
+3. Halla su dominio real.
+4. Deriva, iguala a cero y confirma que es máximo o mínimo.
+5. Responde lo que preguntan, con unidades.
+EJ: Con 40 m de malla se cerca un rectángulo pegado a un muro (tres lados). Área máxima.
+> $A=xy$ con $2x+y=40$.
+> $A(x)=40x-2x^2$, $A'=40-4x=0$, $x=10$.
+> $y=20$: $A=200$ m². $A''=-4<0$, es máximo.
+OJO: el error suele estar en el planteamiento, no en la derivada. Dibuja siempre.
+E: Dos números positivos suman 20. ¿Cuál es el mayor producto? || $10\cdot10=100$
+E: Caja sin tapa con base cuadrada y volumen 32. Dimensiones de área mínima || $A=x^2+\frac{128}x$: $x=4$, $h=2$ || eq(diff(x**2+128/x,x).subs(x,4),0)
+E: Punto de $y=\sqrt x$ más cercano a $(3,0)$ || Minimiza $(x-3)^2+x$: $x=\frac52$ || eq(diff((x-3)**2+x,x).subs(x,R(5,2)),0)
+## ★ Regla de L'Hôpital
+Si el límite da $\frac00$ o $\frac\infty\infty$:
+$$\lim\frac{f}{g}=\lim\frac{f'}{g'}$$
+siempre que el segundo límite exista. Otras formas hay que convertirlas:
+- $0\cdot\infty$: escribe como fracción.
+- $1^\infty$, $0^0$, $\infty^0$: aplica $\ln$ primero.
+EJ: Halla $\lim_{x\to0^+}x\ln x$.
+> $\frac{\ln x}{1/x}$, forma $\frac{\infty}{\infty}$.
+> $\frac{1/x}{-1/x^2}=-x\to0$.
+OJO: se derivan arriba y abajo **por separado**. No es la regla del cociente. Y comprueba antes que sea indeterminado.
+E: $\lim_{x\to0}\dfrac{e^x-1-x}{x^2}$ || Dos veces: $\frac12$ || limit((exp(x)-1-x)/x**2,x,0)==R(1,2)
+E: $\lim_{x\to\infty}\dfrac{\ln x}{x}$ || $0$ || limit(log(x)/x,x,oo)==0
+E: $\lim_{x\to\infty}\left(1+\frac3x\right)^x$ || $e^3$ || limit((1+3/x)**x,x,oo)==exp(3)

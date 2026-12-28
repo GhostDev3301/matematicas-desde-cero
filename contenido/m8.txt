@@ -1,0 +1,237 @@
+# Álgebra lineal y cálculo multivariable | Lo necesario para sistemas de ecuaciones diferenciales y ecuaciones exactas, más una base sólida de varias variables.
+## Vectores, producto punto y producto cruz
+Con $\vec u=\langle u_1,u_2,u_3\rangle$ y $|\vec u|=\sqrt{u_1^2+u_2^2+u_3^2}$:
+- **Punto** (da un número): $\vec u\cdot\vec v=u_1v_1+u_2v_2+u_3v_3=|\vec u||\vec v|\cos\theta$. Si es 0, son perpendiculares.
+- **Cruz** (da un vector perpendicular a ambos):
+$$\vec u\times\vec v=\langle u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1\rangle$$
+Su magnitud es el área del paralelogramo que forman.
+EJ: Con $\vec u=\langle1,2,2\rangle$ y $\vec v=\langle2,0,1\rangle$, halla $\vec u\cdot\vec v$, el ángulo y $\vec u\times\vec v$.
+> $2+0+2=4$.
+> $\cos\theta=\frac4{3\sqrt5}$, $\theta\approx53.4°$.
+> $\langle2\cdot1-2\cdot0,\ 2\cdot2-1\cdot1,\ 1\cdot0-2\cdot2\rangle=\langle2,3,-4\rangle$.
+OJO: $\vec u\times\vec v=-\vec v\times\vec u$. El orden importa.
+E: Vector unitario en la dirección de $\langle3,-4\rangle$ || $\left\langle\frac35,-\frac45\right\rangle$
+E: ¿Para qué $k$ son perpendiculares $\langle k,2,1\rangle$ y $\langle3,-1,5\rangle$? || $3k-2+5=0$: $k=-1$ || -3-2+5==0
+E: $\langle1,0,0\rangle\times\langle0,1,0\rangle$ || $\langle0,0,1\rangle$ || Matrix([1,0,0]).cross(Matrix([0,1,0]))==Matrix([0,0,1])
+## ★ Matrices y operaciones
+- Suma y producto por escalar: entrada a entrada.
+- Producto $AB$: **fila por columna**. Las columnas de $A$ deben ser tantas como las filas de $B$.
+- En general $AB\neq BA$.
+- Identidad $I$: unos en la diagonal, $AI=A$. Transpuesta $A^T$: cambia filas por columnas.
+
+Todo sistema lineal se escribe $A\vec x=\vec b$.
+EJ: Multiplica $\begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}0&1\\5&-1\end{pmatrix}$.
+> Fila 1: $0+10=10$; $1-2=-1$.
+> Fila 2: $0+20=20$; $3-4=-1$.
+> $\begin{pmatrix}10&-1\\20&-1\end{pmatrix}$.
+OJO: el producto no es entrada por entrada.
+E: $\begin{pmatrix}2&1\\0&3\end{pmatrix}\begin{pmatrix}4\\-1\end{pmatrix}$ || $\begin{pmatrix}7\\-3\end{pmatrix}$ || Matrix([[2,1],[0,3]])*Matrix([4,-1])==Matrix([7,-3])
+E: ¿De qué tamaño es el producto de una $2\times3$ por una $3\times4$? || $2\times4$
+E: Escribe $\begin{cases}x'=3x-y\\y'=x+2y\end{cases}$ en matrices || $\vec X'=\begin{pmatrix}3&-1\\1&2\end{pmatrix}\vec X$
+## ★ Eliminación de Gauss
+Escribe la matriz aumentada $[A|b]$ y deja ceros debajo de la diagonal con tres operaciones: intercambiar filas, multiplicar una fila por un número distinto de 0, y sumar a una fila un múltiplo de otra. Luego resuelve de abajo hacia arriba.
+- Fila $[0\ 0\ 0\,|\,c]$ con $c\neq0$: **sin solución**.
+- Fila de ceros completa: variable libre, **infinitas** soluciones (si no hay contradicción y hay tantas ecuaciones como incógnitas).
+EJ: Resuelve $\begin{cases}x+2y+z=4\\2x+5y+z=7\\x+y+3z=6\end{cases}$
+> $F_2-2F_1$: $[0,1,-1\,|\,-1]$. $F_3-F_1$: $[0,-1,2\,|\,2]$.
+> $F_3+F_2$: $[0,0,1\,|\,1]$.
+> $z=1$, $y=0$, $x=3$.
+OJO: anota cada operación. Los errores de Gauss son de aritmética, y así los encuentras.
+E: $\begin{cases}x+y=5\\2x-y=1\end{cases}$ || $x=2$, $y=3$ || 4-3==1
+E: $\begin{cases}x-y=1\\2x-2y=5\end{cases}$ || Queda $0=3$: sin solución
+E: $\begin{cases}x+y+z=2\\y-z=1\end{cases}$ || Con $z=t$: $y=1+t$, $x=1-2t$ || eq((1-2*t)+(1+t)+t,2)
+## ★ Determinantes y regla de Cramer
+$$\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$$
+En $3\times3$, expande por una fila o columna (mejor la que tenga ceros) con signos $\begin{smallmatrix}+&-&+\\-&+&-\\+&-&+\end{smallmatrix}$.
+- $\det A\neq0$: solución única, $A$ invertible.
+- **Cramer:** $x_i=\frac{\det A_i}{\det A}$, donde $A_i$ es $A$ con la columna $i$ reemplazada por $\vec b$.
+
+El **wronskiano** y la variación de parámetros son esto mismo, con funciones.
+EJ: Calcula $\begin{vmatrix}2&0&1\\1&3&2\\0&1&4\end{vmatrix}$.
+> Primera fila: $2(12-2)-0+1(1-0)$.
+> $20+1=21$.
+OJO: no olvides los signos alternados al expandir.
+E: $\begin{vmatrix}3&-2\\4&5\end{vmatrix}$ || $15+8=23$ || 15+8==23
+E: Resuelve por Cramer $\begin{cases}2x+y=5\\x-3y=-1\end{cases}$ || $\det=-7$; $x=\frac{-14}{-7}=2$, $y=\frac{-7}{-7}=1$ || 2*2+1==5 and 2-3==-1
+E: $\begin{vmatrix}e^x&e^{2x}\\e^x&2e^{2x}\end{vmatrix}$ || $2e^{3x}-e^{3x}=e^{3x}$ || eq(Matrix([[exp(x),exp(2*x)],[exp(x),2*exp(2*x)]]).det(),exp(3*x))
+## Matriz inversa
+$A^{-1}$ cumple $AA^{-1}=I$. Existe solo si $\det A\neq0$.
+$$\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$$
+Para tamaños mayores: lleva $[A|I]$ a $[I|A^{-1}]$ con Gauss. Y $A\vec x=\vec b$ se resuelve con $\vec x=A^{-1}\vec b$.
+EJ: Inversa de $\begin{pmatrix}2&1\\5&3\end{pmatrix}$.
+> $\det=6-5=1$.
+> $\begin{pmatrix}3&-1\\-5&2\end{pmatrix}$.
+OJO: $(AB)^{-1}=B^{-1}A^{-1}$, con el orden invertido.
+E: Inversa de $\begin{pmatrix}4&2\\3&2\end{pmatrix}$ || $\frac12\begin{pmatrix}2&-2\\-3&4\end{pmatrix}$ || Matrix([[4,2],[3,2]]).inv()==Matrix([[2,-2],[-3,4]])/2
+E: ¿Tiene inversa $\begin{pmatrix}1&2\\3&6\end{pmatrix}$? || No: $\det=0$
+E: Usa la inversa del ejemplo para resolver $2x+y=3$, $5x+3y=8$ || $x=9-8=1$, $y=-15+16=1$ || 2+1==3 and 5+3==8
+## ★ Independencia lineal
+Unos vectores son **linealmente independientes** si la única manera de lograr
+$$c_1\vec v_1+c_2\vec v_2+\cdots+c_k\vec v_k=\vec0$$
+es con todos los $c_i=0$. Dicho simple: ninguno es combinación de los otros, ninguno sobra.
+- Dos vectores: dependientes si uno es múltiplo del otro.
+- $n$ vectores en $\mathbb R^n$: independientes si y solo si el determinante no es 0.
+
+Lo mismo aplica a **funciones**: $e^x$ y $e^{2x}$ son independientes; $\operatorname{sen}2x$ y $\operatorname{sen}x\cos x$ no.
+EJ: ¿Son independientes $(1,2,3)$, $(0,1,1)$, $(1,0,1)$?
+> $\begin{vmatrix}1&2&3\\0&1&1\\1&0&1\end{vmatrix}=1(1)-2(-1)+3(-1)=0$.
+> Dependientes.
+OJO: cualquier conjunto que contenga el vector cero es dependiente.
+E: ¿Son independientes $(1,3)$ y $(2,5)$? || $5-6=-1\neq0$: sí || Matrix([[1,3],[2,5]]).det()==-1
+E: ¿Pueden ser independientes 4 vectores en $\mathbb R^3$? || No, a lo sumo 3
+E: ¿Son independientes $\operatorname{sen}^2x$, $\cos^2x$ y $1$? || No: $\operatorname{sen}^2x+\cos^2x-1=0$
+## Bases y dimensión
+Una **base** es un conjunto independiente que **genera** todo el espacio: cada vector se escribe de una sola forma con ella. La **dimensión** es cuántos vectores tiene.
+El **rango** de una matriz es el número de filas no nulas tras Gauss.
+Conexión clave: las soluciones de una ecuación diferencial lineal homogénea de orden $n$ forman un espacio de **dimensión $n$**. Por eso una de segundo orden necesita dos soluciones independientes.
+EJ: Halla una base de las soluciones de $x+y-2z=0$.
+> Libres $y=s$, $z=t$: $x=-s+2t$.
+> $s(-1,1,0)+t(2,0,1)$.
+> Base $\{(-1,1,0),(2,0,1)\}$, dimensión 2.
+OJO: un espacio tiene muchas bases, pero todas del mismo tamaño.
+E: Dimensión de los polinomios de grado $\le3$ || 4: base $\{1,x,x^2,x^3\}$
+E: Rango de $\begin{pmatrix}1&2\\2&4\end{pmatrix}$ || 1 || Matrix([[1,2],[2,4]]).rank()==1
+E: Escribe $(5,1)$ en la base $\{(1,1),(1,-1)\}$ || $a+b=5$, $a-b=1$: $3(1,1)+2(1,-1)$ || 3+2==5 and 3-2==1
+## ★ Valores y vectores propios
+Un vector propio no cambia de dirección al aplicar $A$, solo se estira: $A\vec v=\lambda\vec v$, con $\vec v\neq\vec0$.
+1. Resuelve $\det(A-\lambda I)=0$. En $2\times2$: $\lambda^2-(\text{traza})\lambda+\det=0$.
+2. Para cada $\lambda$, resuelve $(A-\lambda I)\vec v=\vec0$.
+
+En sistemas, cada par $(\lambda,\vec v)$ da una solución $\vec v\,e^{\lambda t}$.
+EJ: Valores y vectores propios de $\begin{pmatrix}4&1\\2&3\end{pmatrix}$.
+> $\lambda^2-7\lambda+10=0$: $\lambda=5,2$.
+> $\lambda=5$: $-x+y=0$, $\vec v=(1,1)$.
+> $\lambda=2$: $2x+y=0$, $\vec v=(1,-2)$.
+OJO: si solo obtienes $\vec v=\vec0$, tu $\lambda$ está mal.
+E: Valores propios de $\begin{pmatrix}3&0\\7&-1\end{pmatrix}$ || Triangular: están en la diagonal, $3$ y $-1$ || set(Matrix([[3,0],[7,-1]]).eigenvals())=={3,-1}
+E: Valores y vectores de $\begin{pmatrix}1&2\\2&1\end{pmatrix}$ || $3$ con $(1,1)$; $-1$ con $(1,-1)$ || set(Matrix([[1,2],[2,1]]).eigenvals())=={3,-1}
+E: Valores propios de $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ || $\lambda^2+1=0$: $\pm i$. Es una rotación || set(Matrix([[0,-1],[1,0]]).eigenvals())=={I,-I}
+## Rectas y planos en el espacio
+- **Recta** por $P$ con dirección $\vec v$: $\vec r(t)=P+t\,\vec v$.
+- **Plano** por $P(x_0,y_0,z_0)$ con normal $\vec n=\langle a,b,c\rangle$:
+$$a(x-x_0)+b(y-y_0)+c(z-z_0)=0$$
+Con tres puntos: haz dos vectores y su producto cruz es la normal.
+EJ: Plano por $(1,0,0)$, $(0,2,0)$, $(0,0,3)$.
+> Vectores: $\langle-1,2,0\rangle$ y $\langle-1,0,3\rangle$.
+> Cruz: $\langle6,3,2\rangle$.
+> $6x+3y+2z=6$.
+OJO: una recta en el espacio no tiene "pendiente": se describe con un vector.
+E: Recta por $(1,2,3)$ y $(4,0,3)$ || $x=1+3t$, $y=2-2t$, $z=3$
+E: Normal al plano $2x-y+4z=7$ || $\langle2,-1,4\rangle$
+E: Distancia de $(1,1,1)$ al plano $x+2y+2z=11$ || $\frac{|5-11|}3=2$ || R(abs(5-11),3)==2
+## Funciones de varias variables
+$z=f(x,y)$ asigna un número a cada punto del plano; su gráfica es una **superficie**. Las **curvas de nivel** $f(x,y)=c$ son como las líneas de altura de un mapa.
+Superficies básicas: plano $z=ax+by+c$; paraboloide $z=x^2+y^2$; cono $z=\sqrt{x^2+y^2}$; esfera $x^2+y^2+z^2=r^2$; silla $z=x^2-y^2$.
+EJ: Dominio y curvas de nivel de $f(x,y)=\sqrt{9-x^2-y^2}$.
+> Dominio: $x^2+y^2\le9$, un disco de radio 3.
+> $f=c$: $x^2+y^2=9-c^2$, círculos.
+OJO: un límite en dos variables debe dar lo mismo por **todos** los caminos. Si dos caminos dan distinto, no existe.
+E: Curvas de nivel de $f(x,y)=y-x^2$ || Parábolas $y=x^2+c$
+E: Dominio de $\ln(x+y)$ || $x+y>0$: el semiplano sobre $y=-x$
+E: ¿Existe $\lim_{(x,y)\to(0,0)}\dfrac{xy}{x^2+y^2}$? || No: por $y=0$ da 0 y por $y=x$ da $\frac12$ || R(1,2)!=0
+## ★ Derivadas parciales
+$\frac{\partial f}{\partial x}$ se calcula derivando respecto a $x$ y tratando $y$ **como si fuera una constante**. Las reglas son las de siempre.
+**Clairaut:** si son continuas, las mixtas coinciden: $f_{xy}=f_{yx}$. La prueba de exactitud $\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$ sale de aquí.
+EJ: Parciales de $f(x,y)=x^2y^3+e^{xy}$.
+> $f_x=2xy^3+ye^{xy}$.
+> $f_y=3x^2y^2+xe^{xy}$.
+OJO: al derivar respecto a $x$, un término como $y^3$ solo da 0, pero en $x^2y^3$ se queda como factor.
+E: $f_x$ y $f_y$ de $x^2+3xy-y^2$ || $2x+3y$ y $3x-2y$ || eq(diff(x**2+3*x*y-y**2,y),3*x-2*y)
+E: $f_{xy}$ de $x\operatorname{sen}y+x^3y$ || $\cos y+3x^2$ || eq(diff(x*sin(y)+x**3*y,x,y),cos(y)+3*x**2)
+E: ¿Se cumple $M_y=N_x$ con $M=2xy+1$, $N=x^2+2y$? || $2x=2x$: sí || diff(2*x*y+1,y)==diff(x**2+2*y,x)
+## ★ Regla de la cadena multivariable
+Si $z=f(x,y)$ con $x=x(t)$, $y=y(t)$:
+$$\frac{dz}{dt}=\frac{\partial f}{\partial x}\frac{dx}{dt}+\frac{\partial f}{\partial y}\frac{dy}{dt}$$
+Un término por cada camino que lleva hasta $t$. De aquí sale un atajo para derivadas implícitas: si $F(x,y)=0$, entonces $\frac{dy}{dx}=-\frac{F_x}{F_y}$.
+EJ: $z=x^2y$, $x=\cos t$, $y=\operatorname{sen}t$. Halla $\frac{dz}{dt}$.
+> $2xy(-\operatorname{sen}t)+x^2\cos t$.
+> $-2\cos t\operatorname{sen}^2t+\cos^3t$.
+OJO: usa $\partial$ si hay varias variables y $d$ si la función depende de una sola.
+E: $z=xy$, $x=t^2$, $y=e^t$ || $2te^t+t^2e^t$ || eq(diff(t**2*exp(t),t),2*t*exp(t)+t**2*exp(t))
+E: $\frac{dy}{dx}$ si $x^3+y^3-6xy=0$ || $-\frac{3x^2-6y}{3y^2-6x}=\frac{2y-x^2}{y^2-2x}$ || eq(-(3*x**2-6*y)/(3*y**2-6*x),(2*y-x**2)/(y**2-2*x))
+E: $z=f(x,y)$, $x=r\cos\theta$, $y=r\operatorname{sen}\theta$. Escribe $\frac{\partial z}{\partial r}$ || $f_x\cos\theta+f_y\operatorname{sen}\theta$
+## ★ Diferencial total
+$$df=\frac{\partial f}{\partial x}dx+\frac{\partial f}{\partial y}dy$$
+Mide cuánto cambia $f$ ante cambios pequeños en ambas variables. En las curvas de nivel $f=C$ se cumple $df=0$, y eso es **exactamente** una ecuación diferencial exacta.
+EJ: Halla $f$ si $df=(2xy+3)\,dx+(x^2-1)\,dy$.
+> $f=\int(2xy+3)\,dx=x^2y+3x+g(y)$.
+> $f_y=x^2+g'(y)=x^2-1$, $g=-y$.
+> $f=x^2y+3x-y+C$.
+OJO: la "constante" al integrar en $x$ es una función de $y$.
+E: $df$ de $f=x^2y$ || $2xy\,dx+x^2\,dy$
+E: Error aproximado del área de un rectángulo de 10×5 cm con errores de 0.1 en cada lado || $dA=5(0.1)+10(0.1)=1.5$ cm² || near(0.5+1.0,1.5)
+E: Halla $f$ si $f_x=y$ y $f_y=x+2y$ || $xy+y^2+C$ || eq(diff(x*y+y**2,y),x+2*y)
+## Gradiente y derivada direccional
+$$\nabla f=\left\langle\frac{\partial f}{\partial x},\frac{\partial f}{\partial y}\right\rangle\qquad D_{\vec u}f=\nabla f\cdot\vec u\quad(|\vec u|=1)$$
+El gradiente apunta hacia donde $f$ **crece más rápido**, su magnitud es esa rapidez máxima, y es perpendicular a las curvas de nivel.
+Plano tangente a $z=f(x,y)$: $z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$.
+EJ: Derivada de $f=x^2+y^2$ en $(1,2)$ hacia $\langle3,4\rangle$.
+> $\nabla f=\langle2,4\rangle$.
+> $\vec u=\left\langle\frac35,\frac45\right\rangle$.
+> $\frac{6+16}5=\frac{22}5$.
+OJO: normaliza el vector dirección antes de usarlo.
+E: $\nabla f$ de $xe^y$ en $(2,0)$ || $\langle1,2\rangle$
+E: Rapidez máxima de crecimiento de $f=xy$ en $(3,4)$ || $|\langle4,3\rangle|=5$
+E: Plano tangente a $z=x^2+y^2$ en $(1,1,2)$ || $z=2x+2y-2$ || 2+2-2==2
+## Máximos, mínimos y multiplicadores de Lagrange
+Críticos: $\nabla f=\vec0$. Clasifica con $D=f_{xx}f_{yy}-f_{xy}^2$:
+- $D>0$ y $f_{xx}>0$: mínimo. $D>0$ y $f_{xx}<0$: máximo.
+- $D<0$: punto silla. $D=0$: no decide.
+
+**Lagrange**, con restricción $g(x,y)=c$: resuelve $\nabla f=\lambda\nabla g$ junto con la restricción.
+EJ: Máximo de $f=xy$ con $x+y=10$.
+> $y=\lambda$, $x=\lambda$: $x=y$.
+> $x=y=5$, $f=25$.
+OJO: no olvides la restricción como ecuación extra. Sin ella sobra una incógnita.
+E: Clasifica el crítico de $x^2+y^2-4x+2y$ || $(2,-1)$: $D=4>0$, mínimo
+E: Clasifica el crítico de $x^2-y^2$ || $(0,0)$: $D=-4<0$, silla
+E: Extremos de $x+2y$ sobre $x^2+y^2=5$ || $(1,2)$: máximo 5; $(-1,-2)$: mínimo $-5$ || 1+4==5
+## Integrales dobles y triples
+Se calculan como integrales sucesivas, de adentro hacia afuera, tratando las otras variables como constantes. Si $f\ge0$, la doble es el volumen bajo la superficie; con $f=1$ da el área de la región.
+Los límites **internos** pueden depender de la variable externa; los externos son números. A veces conviene **cambiar el orden**.
+EJ: Calcula $\iint_Rxy\,dA$ con $R$: $0\le x\le1$, $0\le y\le x$.
+> $\int_0^1\int_0^xxy\,dy\,dx=\int_0^1\frac{x^3}2dx$.
+> $\frac18$.
+OJO: dibuja la región antes de poner límites. Casi todos los errores están ahí.
+E: $\int_0^2\int_0^3(x+y)\,dy\,dx$ || $\int_0^2\left(3x+\frac92\right)dx=15$ || integrate(x+y,(y,0,3),(x,0,2))==15
+E: Cambia el orden de $\int_0^1\int_x^1f\,dy\,dx$ || $\int_0^1\int_0^yf\,dx\,dy$
+E: $\int_0^1\int_x^1e^{y^2}dy\,dx$ || Cambia el orden: $\int_0^1ye^{y^2}dy=\frac{e-1}2$ || eq(integrate(y*exp(y**2),(y,0,1)),(E-1)/2)
+## Coordenadas polares, cilíndricas y esféricas
+Cuando hay círculos, cilindros o esferas:
+- Polares: $dA=r\,dr\,d\theta$.
+- Cilíndricas: $dV=r\,dz\,dr\,d\theta$.
+- Esféricas ($\phi$ desde el eje $z$): $z=\rho\cos\phi$, $r=\rho\operatorname{sen}\phi$, $dV=\rho^2\operatorname{sen}\phi\,d\rho\,d\phi\,d\theta$.
+EJ: Volumen bajo $z=4-x^2-y^2$ sobre el plano $xy$.
+> Corta en $r=2$.
+> $\int_0^{2\pi}\int_0^2(4-r^2)r\,dr\,d\theta=2\pi(8-4)$.
+> $8\pi$.
+OJO: el factor $r$ (o $\rho^2\operatorname{sen}\phi$) es el error más común: se olvida.
+E: $\iint(x^2+y^2)\,dA$ en el disco de radio 1 || $2\pi\cdot\frac14=\frac\pi2$ || integrate(x**3,(x,0,1))==R(1,4)
+E: Volumen de la esfera de radio $a$ con esféricas || $2\pi\cdot2\cdot\frac{a^3}3=\frac43\pi a^3$
+E: $\int_{-\infty}^\infty e^{-x^2}dx$ (elévala al cuadrado y usa polares) || $I^2=2\pi\cdot\frac12=\pi$: $I=\sqrt\pi$ || integrate(exp(-x**2),(x,-oo,oo))==sqrt(pi)
+## Campos vectoriales e integrales de línea
+Un campo $\vec F(x,y)=\langle P,Q\rangle$ pone un vector en cada punto. El trabajo a lo largo de $C$ es
+$$\int_C\vec F\cdot d\vec r=\int_CP\,dx+Q\,dy=\int_a^b\vec F(\vec r(t))\cdot\vec r^{\,\prime}(t)\,dt$$
+$\vec F$ es **conservativo** si $\vec F=\nabla f$. En una región sin huecos basta que $P_y=Q_x$, y entonces solo importan los extremos: $\int_C\vec F\cdot d\vec r=f(B)-f(A)$.
+EJ: Trabajo de $\vec F=\langle y,x\rangle$ de $(0,0)$ a $(2,3)$.
+> $P_y=1=Q_x$: conservativo.
+> $f=xy$.
+> $f(2,3)-f(0,0)=6$.
+OJO: hallar $f$ es el mismo procedimiento que resolver una ecuación exacta.
+E: ¿Es conservativo $\langle2xy,x^2+1\rangle$? || $2x=2x$: sí, $f=x^2y+y$ || eq(diff(x**2*y+y,y),x**2+1)
+E: $\int_C y\,dx$ sobre $\vec r=\langle t,t^2\rangle$, $0\le t\le1$ || $\int_0^1t^2dt=\frac13$ || integrate(t**2,(t,0,1))==R(1,3)
+E: Trabajo de un campo conservativo en una curva cerrada || $0$
+## Teoremas de Green, Stokes y Gauss
+Relacionan lo que pasa en el **borde** con lo que pasa **adentro**:
+- **Green** (plano, $C$ antihoraria): $\oint_CP\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA$.
+- **Stokes:** $\oint_C\vec F\cdot d\vec r=\iint_S(\nabla\times\vec F)\cdot d\vec S$.
+- **Gauss (divergencia):** $\oiint_S\vec F\cdot d\vec S=\iiint_V\nabla\cdot\vec F\,dV$.
+
+Divergencia: $\nabla\cdot\vec F=P_x+Q_y+R_z$ (cuánto sale). Rotacional $\nabla\times\vec F$ (cuánto gira).
+EJ: Calcula $\oint_C-y\,dx+x\,dy$ en el círculo de radio 3.
+> $Q_x-P_y=1+1=2$.
+> $2\cdot9\pi=18\pi$.
+OJO: Green exige curva **cerrada** y sentido antihorario. Al revés, cambia el signo.
+E: Divergencia de $\langle x^2,xy,z\rangle$ || $2x+x+1=3x+1$
+E: Flujo de $\langle x,y,z\rangle$ hacia afuera de la esfera de radio 2 || $3\cdot\frac{32\pi}3=32\pi$ || 3*R(4,3)*8==32
+E: Área de una región con Green || $\frac12\oint_Cx\,dy-y\,dx$

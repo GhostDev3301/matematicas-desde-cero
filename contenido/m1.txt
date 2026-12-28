@@ -1,0 +1,140 @@
+# Aritmética | Los números y sus reglas. Parece básico, pero casi todos los errores de cálculo nacen aquí: un signo, una fracción o un exponente mal manejado.
+## ★ Jerarquía de operaciones y signos
+Una expresión se resuelve siempre en el mismo orden: **paréntesis**, luego **potencias y raíces**, luego **multiplicaciones y divisiones** de izquierda a derecha, y al final **sumas y restas** de izquierda a derecha.
+- Multiplicar o dividir signos iguales da positivo; signos distintos da negativo.
+- Un menos delante de un paréntesis cambia el signo de **todo** lo que hay adentro: $-(a-b)=-a+b$.
+EJ: Calcula $8-2\,(3-5)^2+6\div(-3)$.
+> Paréntesis: $3-5=-2$.
+> Potencia: $(-2)^2=4$.
+> Productos y cocientes: $2\cdot 4=8$ y $6\div(-3)=-2$.
+> Sumas y restas: $8-8-2=-2$.
+OJO: $-3^2=-9$, porque el exponente solo afecta al 3. En cambio $(-3)^2=9$.
+E: $5-3\,(2-4)$ || $5-3(-2)=5+6=11$ || 5-3*(2-4)==11
+E: $-2^4+(-2)^4$ || $-16+16=0$ || -2**4+(-2)**4==0
+E: $\big[4-(1-6)\big]\div 3-2\cdot(-1)^3$ || $9\div3-2(-1)=3+2=5$ || (4-(1-6))/3-2*(-1)**3==5
+## Divisibilidad, números primos, MCD y MCM
+Un número es **primo** si solo se divide entre 1 y él mismo. Todo entero mayor que 1 se escribe de forma única como producto de primos, y de ahí salen dos herramientas:
+- **MCD** (máximo común divisor): primos **comunes** con el **menor** exponente. Sirve para simplificar fracciones.
+- **MCM** (mínimo común múltiplo): **todos** los primos con el **mayor** exponente. Sirve para el denominador común.
+
+Criterios rápidos: entre 2 si termina en par; entre 3 si sus cifras suman un múltiplo de 3; entre 5 si termina en 0 o 5; entre 9 si sus cifras suman un múltiplo de 9.
+EJ: Halla el MCD y el MCM de 60 y 72.
+> $60=2^2\cdot3\cdot5$ y $72=2^3\cdot3^2$.
+> MCD: $2^2\cdot3=12$.
+> MCM: $2^3\cdot3^2\cdot5=360$.
+> Comprobación: $12\cdot360=60\cdot72=4320$.
+OJO: el 1 no es primo, y el 2 es el único primo par.
+E: Descompón 84 en primos || $2^2\cdot3\cdot7$ || 4*3*7==84
+E: MCD y MCM de 18 y 24 || MCD $=6$, MCM $=72$ || gcd(18,24)==6 and lcm(18,24)==72
+E: Dos buses salen juntos a las 6:00. Uno pasa cada 12 minutos y otro cada 18. ¿Cuándo vuelven a coincidir? || MCM$(12,18)=36$: a las 6:36 || lcm(12,18)==36
+## ★ Fracciones: suma, resta, multiplicación y división
+- Multiplicar: numerador por numerador, denominador por denominador.
+- Dividir: multiplica por el **inverso** de la segunda.
+- Sumar o restar: primero denominador común, después se operan los numeradores.
+$$\frac ab+\frac cd=\frac{ad+bc}{bd}\qquad \frac ab\cdot\frac cd=\frac{ac}{bd}\qquad \frac ab\div\frac cd=\frac{ad}{bc}$$
+EJ: Calcula $\dfrac56-\dfrac34\cdot\dfrac29$.
+> Primero el producto: $\frac34\cdot\frac29=\frac{6}{36}=\frac16$.
+> Después la resta: $\frac56-\frac16=\frac46=\frac23$.
+OJO: $\frac{1}{a+b}$ **no** es $\frac1a+\frac1b$. Prueba con $a=b=1$: sale $\frac12$ contra $2$.
+E: $\dfrac23+\dfrac58$ || $\frac{16+15}{24}=\frac{31}{24}$ || R(2,3)+R(5,8)==R(31,24)
+E: $\dfrac{7}{10}\div\dfrac{14}{15}$ || $\frac{7}{10}\cdot\frac{15}{14}=\frac34$ || R(7,10)/R(14,15)==R(3,4)
+E: $\left(\dfrac12-\dfrac23\right)\div\dfrac{5}{6}+1$ || $-\frac16\cdot\frac65+1=\frac45$ || (R(1,2)-R(2,3))/R(5,6)+1==R(4,5)
+## Decimales y conversión a fracción
+- **Decimal finito:** escribe el número sobre 10, 100, 1000… y simplifica. $0.35=\frac{35}{100}=\frac{7}{20}$.
+- **Decimal periódico:** llama $x$ al número, multiplica por la potencia de 10 que corre un período completo y resta.
+
+Los decimales que ni terminan ni se repiten, como $\pi$ o $\sqrt2$, no se pueden escribir como fracción: son irracionales.
+EJ: Convierte $0.\overline{27}$ en fracción.
+> $x=0.2727\ldots$ y $100x=27.2727\ldots$
+> Resta: $99x=27$.
+> $x=\frac{27}{99}=\frac{3}{11}$.
+OJO: en cálculo deja las fracciones como fracciones. $\frac13$ es exacto; $0.33$ no.
+E: Convierte $0.125$ en fracción || $\frac{125}{1000}=\frac18$ || R(125,1000)==R(1,8)
+E: Convierte $0.\overline{6}$ en fracción || $9x=6$, entonces $x=\frac23$ || R(6,9)==R(2,3)
+E: Convierte $1.2\overline{3}$ en fracción || $100x-10x=123-12$, así $x=\frac{111}{90}=\frac{37}{30}$ || R(111,90)==R(37,30)
+## Razones, proporciones y regla de tres
+Una **proporción** es una igualdad de dos razones: $\frac ab=\frac cd$, y equivale a $ad=bc$.
+- **Directa:** si una magnitud se duplica, la otra también. El cociente es constante: $y=kx$.
+- **Inversa:** si una se duplica, la otra se reduce a la mitad. El producto es constante: $xy=k$.
+EJ: Seis obreros terminan una obra en 10 días. ¿Cuánto tardan 4 obreros al mismo ritmo?
+> Menos obreros, más días: es inversa.
+> $6\cdot10=4\cdot d$.
+> $d=15$ días.
+OJO: antes de multiplicar en cruz, pregúntate si es directa o inversa. Ahí está casi todo el problema.
+E: Si 3 kg de arroz cuestan 13 500 pesos, ¿cuánto cuestan 5 kg? || $4500\cdot5=22\,500$ pesos || 13500/3*5==22500
+E: Un carro a 80 km/h tarda 3 h. ¿Cuánto tarda a 60 km/h? || Inversa: $\frac{80\cdot3}{60}=4$ h || 80*3/60==4
+E: Reparte 180 en partes proporcionales a 2, 3 y 4 || Cada parte vale $\frac{180}{9}=20$: 40, 60 y 80 || 40+60+80==180
+## Porcentajes
+$p\%$ significa $\frac{p}{100}$. Lo más útil es pensar en **factores**:
+- Aumentar $p\%$: multiplica por $1+\frac{p}{100}$.
+- Disminuir $p\%$: multiplica por $1-\frac{p}{100}$.
+- Cambio porcentual: $\dfrac{\text{final}-\text{inicial}}{\text{inicial}}\cdot100$.
+EJ: Un precio de 80 000 sube 25 % y luego baja 20 %. ¿En cuánto queda?
+> Factores: $1.25\cdot0.80=1$.
+> Queda igual: 80 000.
+OJO: los porcentajes sucesivos no se suman. Subir 10 % y bajar 10 % deja el $99\%$, no el $100\%$.
+E: ¿Cuánto es el 15 % de 240? || $0.15\cdot240=36$ || R(15,100)*240==36
+E: Un artículo cuesta 119 000 con IVA del 19 % incluido. ¿Cuál es el precio sin IVA? || $\frac{119\,000}{1.19}=100\,000$ || R(119000*100,119)==100000
+E: Una población pasa de 400 a 460. ¿Cuál fue el aumento porcentual? || $\frac{60}{400}=15\,\%$ || R(60,400)==R(15,100)
+## ★ Potencias y leyes de los exponentes
+$$a^m a^n=a^{m+n}\qquad \frac{a^m}{a^n}=a^{m-n}\qquad (a^m)^n=a^{mn}$$
+$$(ab)^n=a^nb^n\qquad a^0=1\ (a\neq0)\qquad a^{-n}=\frac1{a^n}$$
+Un exponente negativo **no** vuelve negativo al número: lo manda al denominador. Esto lo usarás cada vez que derives $\frac{1}{x^3}=x^{-3}$.
+EJ: Simplifica $\dfrac{(2x^3)^2\,x^{-1}}{4x^2}$.
+> $(2x^3)^2=4x^6$.
+> Numerador: $4x^6\cdot x^{-1}=4x^5$.
+> $\frac{4x^5}{4x^2}=x^3$.
+OJO: $(a+b)^2\neq a^2+b^2$. Los exponentes se reparten en productos, nunca en sumas.
+E: $\dfrac{3^5\cdot3^{-2}}{3^2}$ || $3^{5-2-2}=3$ || 3**(5-2-2)==3
+E: Escribe sin exponentes negativos: $\dfrac{x^{-2}y^3}{x^4y^{-1}}$ || $\frac{y^4}{x^6}$ || eq(x**-2*y**3/(x**4*y**-1),y**4/x**6)
+E: $\left(\dfrac{2a^2}{b}\right)^{-3}$ || $\frac{b^3}{8a^6}$ || eq((2*a**2/b)**-3,b**3/(8*a**6))
+## ★ Raíces y exponentes fraccionarios
+Toda raíz es una potencia, y así es como se deriva y se integra:
+$$\sqrt[n]{a^m}=a^{m/n}$$
+- $\sqrt{ab}=\sqrt a\sqrt b$ para $a,b\ge0$.
+- $\sqrt{x^2}=|x|$, no simplemente $x$.
+- Para simplificar, saca los factores que sean cuadrados perfectos: $\sqrt{72}=\sqrt{36\cdot2}=6\sqrt2$.
+EJ: Calcula $8^{2/3}$ y escribe $\dfrac{1}{\sqrt[3]{x^2}}$ como potencia.
+> $8^{2/3}=(\sqrt[3]8)^2=2^2=4$.
+> $\frac{1}{x^{2/3}}=x^{-2/3}$.
+OJO: $\sqrt{a^2+b^2}\neq a+b$. Con 3 y 4: $\sqrt{25}=5$, no 7.
+E: Simplifica $\sqrt{50}+\sqrt{18}$ || $5\sqrt2+3\sqrt2=8\sqrt2$ || eq(sqrt(50)+sqrt(18),8*sqrt(2))
+E: $27^{-2/3}$ || $\frac{1}{(\sqrt[3]{27})^2}=\frac19$ || Integer(27)**R(-2,3)==R(1,9)
+E: Escribe $\dfrac{x^2\sqrt x}{\sqrt[3]{x}}$ como una sola potencia ($x>0$) || $x^{2+1/2-1/3}=x^{13/6}$ || 2+R(1,2)-R(1,3)==R(13,6)
+## Notación científica
+Se escribe $a\times10^n$ con $1\le |a|<10$ y $n$ entero. Correr la coma a la izquierda suma al exponente; correrla a la derecha resta.
+Para multiplicar, multiplica los coeficientes y suma los exponentes. Para sumar, primero iguala los exponentes.
+EJ: Calcula $(3\times10^5)(4\times10^{-2})$.
+> $3\cdot4=12$ y $10^{5-2}=10^3$.
+> $12\times10^3=1.2\times10^4$.
+OJO: $12\times10^3$ vale lo mismo, pero no está en notación científica porque 12 no es menor que 10.
+E: Escribe $0.00052$ en notación científica || $5.2\times10^{-4}$ || R(52,100000)==R(52,10)/10**4
+E: $\dfrac{6\times10^8}{1.5\times10^3}$ || $4\times10^5$ || R(6*10**8,1500)==400000
+E: $2.5\times10^4+3\times10^3$ || $2.5\times10^4+0.3\times10^4=2.8\times10^4$ || 25000+3000==28000
+## Conjuntos numéricos y recta real
+$$\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R\subset\mathbb C$$
+- $\mathbb N$ naturales, $\mathbb Z$ enteros, $\mathbb Q$ fracciones de enteros, $\mathbb R$ reales (racionales e irracionales), $\mathbb C$ complejos.
+- **Intervalos:** $[a,b]$ incluye los extremos; $(a,b)$ no. Con $\infty$ siempre va paréntesis.
+- **Unión** $\cup$: está en uno o en el otro. **Intersección** $\cap$: está en ambos.
+EJ: Halla $(-2,5]\cap[1,8)$ y $(-2,5]\cup[1,8)$.
+> Lo común empieza en 1 y termina en 5: $[1,5]$.
+> Lo que cubren entre los dos: $(-2,8)$.
+OJO: $\sqrt9=3$ es racional. No toda raíz es irracional.
+E: Clasifica $-4$, $\frac73$, $\sqrt5$ y $0.\overline3$ || $-4$ entero; $\frac73$ y $0.\overline3$ racionales; $\sqrt5$ irracional
+E: Escribe como intervalo: $x\ge-3$ y $x<2$ || $[-3,2)$
+E: $(-\infty,4)\cap(0,\infty)$ || $(0,4)$ || Interval.open(-oo,4).intersect(Interval.open(0,oo))==Interval.open(0,4)
+## Valor absoluto
+El valor absoluto es la **distancia al cero**, por eso nunca es negativo:
+$$|x|=\begin{cases}x & x\ge0\\-x & x<0\end{cases}$$
+Y $|a-b|$ es la distancia entre $a$ y $b$. Esa idea reaparece en la definición de límite.
+- $|ab|=|a||b|$
+- $|a+b|\le|a|+|b|$ (desigualdad triangular)
+EJ: Calcula $|3-8|-|-2|\cdot|4|$.
+> $|{-5}|=5$.
+> $2\cdot4=8$.
+> $5-8=-3$. El resultado final sí puede ser negativo.
+OJO: si $x$ es negativo, $-x$ es positivo. Por eso $|x|=-x$ no es una contradicción.
+G: abs(x) | -4,4,-1,4 | La gráfica de $|x|$: una V con vértice en el origen
+E: $|-7|+|2-9|$ || $7+7=14$ || abs(-7)+abs(2-9)==14
+E: ¿A qué distancia están $-4$ y $9$ en la recta? || $|-4-9|=13$ || abs(-4-9)==13
+E: Escribe $|x-3|$ sin valor absoluto si $x<3$ || $x-3$ es negativo, entonces $|x-3|=3-x$

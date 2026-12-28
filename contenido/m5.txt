@@ -1,0 +1,156 @@
+# Precálculo | Las funciones, protagonistas de todo lo que sigue. Al terminar deberías poder imaginar una gráfica con solo ver la fórmula.
+## Concepto de función, dominio y rango
+Una función asigna a cada entrada $x$ **una sola** salida $f(x)$. Gráficamente: ninguna recta vertical la corta dos veces.
+- **Dominio:** las $x$ permitidas. Cuídate de tres cosas: denominador $\neq0$, raíz par de número $\ge0$, logaritmo de número $>0$.
+- **Rango:** los valores que toma $y$.
+EJ: Dominio de $f(x)=\dfrac{\sqrt{x+3}}{x-1}$.
+> Raíz: $x\ge-3$.
+> Denominador: $x\neq1$.
+> $[-3,1)\cup(1,\infty)$.
+OJO: $f(x+h)$ se obtiene reemplazando **toda** $x$ por $(x+h)$, con paréntesis. No es $f(x)+h$.
+E: Dominio de $\ln(4-x)$ || $x<4$: $(-\infty,4)$
+E: Dominio y rango de $\sqrt{9-x^2}$ || Dominio $[-3,3]$, rango $[0,3]$
+E: Si $f(x)=x^2-3x$, calcula $f(x+h)-f(x)$ || $2xh+h^2-3h$ || eq((x+h)**2-3*(x+h)-x**2+3*x,2*x*h+h**2-3*h)
+## ★ Operaciones y composición de funciones
+Componer es meter una función dentro de otra: $(f\circ g)(x)=f(g(x))$. Primero actúa $g$, después $f$.
+Saber **descomponer** es igual de importante: reconocer en $\operatorname{sen}(x^2)$ un seno por fuera y $x^2$ por dentro es la regla de la cadena.
+EJ: Con $f(x)=x^2+1$ y $g(x)=3x-2$, halla $f\circ g$ y $g\circ f$.
+> $f(g(x))=(3x-2)^2+1=9x^2-12x+5$.
+> $g(f(x))=3(x^2+1)-2=3x^2+1$.
+OJO: el orden importa: en general $f\circ g\neq g\circ f$.
+E: $f(x)=\sqrt x$, $g(x)=x-5$. Halla $(f\circ g)(9)$ || $\sqrt4=2$
+E: Descompón $e^{-3x^2}$ || Fuera $e^u$, dentro $u=-3x^2$
+E: $f(x)=\frac1x$, $g(x)=\frac{1}{x+1}$. Halla $f\circ g$ || $x+1$, con $x\neq-1$
+## Función inversa
+$f^{-1}$ deshace lo que hace $f$: $f^{-1}(f(x))=x$. Existe si $f$ es **uno a uno** (ninguna horizontal la corta dos veces). Su gráfica es el reflejo en $y=x$; dominio y rango se intercambian.
+Para hallarla: escribe $y=f(x)$, intercambia $x$ y $y$, despeja $y$.
+EJ: Inversa de $f(x)=\dfrac{2x+1}{x-3}$.
+> $x=\frac{2y+1}{y-3}$.
+> $xy-3x=2y+1$, $y(x-2)=3x+1$.
+> $f^{-1}(x)=\frac{3x+1}{x-2}$.
+OJO: $f^{-1}(x)$ no es $\frac{1}{f(x)}$.
+G: exp(x); log(x); x | -4,5,-4,5 | $e^x$ (azul) y $\ln x$ (roja) son reflejos en la recta $y=x$
+E: Inversa de $f(x)=5x-4$ || $\frac{x+4}5$ || eq(5*(x+4)/5-4,x)
+E: Inversa de $f(x)=x^3+2$ || $\sqrt[3]{x-2}$
+E: ¿Tiene inversa $x^2$ en todos los reales? || No, no es uno a uno. Sí la tiene en $[0,\infty)$: $\sqrt x$
+## Traslaciones, reflexiones y escalamientos
+Desde la gráfica de $f(x)$, con $c>0$:
+- $f(x)+c$ sube; $f(x)-c$ baja.
+- $f(x-c)$ se corre a la **derecha**; $f(x+c)$ a la izquierda.
+- $-f(x)$ refleja en el eje $x$; $f(-x)$ en el eje $y$.
+- $a\,f(x)$ estira en vertical; $f(bx)$ con $b>1$ comprime en horizontal.
+G: x**2; (x-2)**2+1 | -3,5,-1,8 | $x^2$ (azul) y $(x-2)^2+1$ (roja): dos a la derecha y una arriba
+EJ: Describe $y=-2\sqrt{x+3}+1$ a partir de $\sqrt x$.
+> 3 a la izquierda.
+> Estira por 2 y refleja en el eje $x$.
+> Sube 1.
+OJO: lo que está **dentro** con la $x$ actúa al revés de lo que parece.
+E: Corre $y=|x|$ 4 a la izquierda y 2 hacia abajo || $y=|x+4|-2$
+E: ¿Qué hace $f(2x)$ a la gráfica? || La comprime horizontalmente a la mitad
+E: Vértice de $y=-(x-1)^2+5$ || $(1,5)$, abre hacia abajo
+## Funciones pares e impares
+- **Par:** $f(-x)=f(x)$. Simétrica respecto al eje $y$. Ejemplos: $x^2$, $\cos x$, $|x|$.
+- **Impar:** $f(-x)=-f(x)$. Simétrica respecto al origen. Ejemplos: $x^3$, $\operatorname{sen}x$, $\tan x$.
+
+Atajo valioso: $\int_{-a}^{a}$ de una impar es 0, y de una par es el doble de $\int_0^a$.
+EJ: Clasifica $f(x)=\dfrac{x^3}{x^2+1}$.
+> $f(-x)=\frac{-x^3}{x^2+1}=-f(x)$: impar.
+OJO: muchas funciones no son ni pares ni impares, como $x^2+x$.
+E: Clasifica $x^4-3x^2+1$ || Par
+E: Clasifica $x\operatorname{sen}x$ || $(-x)(-\operatorname{sen}x)=x\operatorname{sen}x$: par
+E: Clasifica $e^x$ || Ninguna: $e^{-x}$ no es $e^x$ ni $-e^x$
+## Funciones lineales, cuadráticas y polinómicas
+- Un polinomio de grado $n$ tiene a lo sumo $n$ raíces reales y $n-1$ vueltas.
+- Los **extremos** los decide el término de mayor grado: par y positivo, ambos suben; impar y positivo, baja a la izquierda y sube a la derecha.
+- En una raíz de multiplicidad **impar** la gráfica cruza; de multiplicidad **par** toca y rebota.
+G: x*(x-2)**2 | -1.5,3.8,-3,4 | $x(x-2)^2$: cruza en 0 y rebota en 2
+EJ: Bosqueja $f(x)=x(x-2)^2$.
+> Raíz 0 (simple, cruza) y 2 (doble, rebota).
+> Grado 3 positivo: viene de abajo y sube a la derecha.
+OJO: el término principal manda solo lejos del origen.
+E: Comportamiento de $-2x^4+x$ cuando $x\to\pm\infty$ || Baja en ambos lados
+E: Raíces de $x^3-x$ y cómo se comporta en ellas || $-1,0,1$; las cruza todas
+E: Polinomio de grado 3 con raíces $1,2,-1$ y $f(0)=4$ || $2(x-1)(x-2)(x+1)$ || 2*(-1)*(-2)*(1)==4
+## Funciones racionales y asíntotas
+Para $\frac{P(x)}{Q(x)}$, simplifica primero:
+- **Vertical:** donde $Q=0$ después de simplificar. Si el factor se cancela hay un **hueco**, no una asíntota.
+- **Horizontal:** grado de $P$ menor, $y=0$; iguales, cociente de coeficientes principales; mayor, no hay.
+- **Oblicua:** si el grado de $P$ supera en 1 al de $Q$, es el cociente de la división.
+G: (2*x+1)/(x-1); 2 | -6,8,-6,10 | $\frac{2x+1}{x-1}$ se acerca a $x=1$ y a $y=2$
+EJ: Asíntotas de $\dfrac{x^2-1}{x^2-3x+2}$.
+> $\frac{(x-1)(x+1)}{(x-1)(x-2)}=\frac{x+1}{x-2}$: hueco en $x=1$.
+> Vertical $x=2$; horizontal $y=1$.
+OJO: la gráfica **sí** puede cruzar una asíntota horizontal; una vertical, nunca.
+E: Asíntotas de $\frac{3x}{x+4}$ || $x=-4$, $y=3$
+E: Asíntota oblicua de $\frac{x^2+1}{x}$ || $y=x$
+E: ¿Qué pasa en $x=3$ con $\frac{x^2-9}{x-3}$? || Hueco en $(3,6)$ || 3+3==6
+## ★ Funciones a trozos
+Usan una fórmula distinta en cada tramo. Para evaluar, mira primero **a qué tramo pertenece** $x$.
+$$f(x)=\begin{cases}x^2 & x<1\\ 3-x & x\ge1\end{cases}$$
+La más importante para lo que viene es el **escalón unitario** $u(t-a)$: vale 0 antes de $a$ y 1 después. Modela un interruptor que se enciende.
+G: x**2 @ -2,1; 3-x @ 1,4 | -2,4,-1,4.5 | La $f$ de arriba salta en $x=1$
+EJ: Con la $f$ de arriba, halla $f(-2)$, $f(1)$ y $f(4)$.
+> $-2<1$: $(-2)^2=4$.
+> $1\ge1$: $3-1=2$.
+> $f(4)=-1$.
+OJO: en la frontera solo vale el tramo que tiene el igual.
+E: Escribe $|x-2|$ a trozos || $x-2$ si $x\ge2$; $2-x$ si $x<2$
+E: ¿Cuánto vale $u(t-3)$ en $t=2$ y en $t=5$? || $0$ y $1$
+E: Escribe con escalones: 5 entre $t=1$ y $t=4$, 0 en el resto || $5[u(t-1)-u(t-4)]$
+## ★ Función exponencial y número e
+$f(x)=a^x$ con $a>0$, $a\neq1$: siempre positiva, pasa por $(0,1)$ y tiene asíntota $y=0$. Crece si $a>1$, decrece si $0<a<1$.
+$$e=\lim_{n\to\infty}\left(1+\frac1n\right)^n\approx2.71828$$
+$e^x$ es especial porque **es su propia derivada**. Por eso resuelve las ecuaciones diferenciales donde el cambio es proporcional a la cantidad.
+G: exp(x); exp(-x) | -3,3,-0.5,6 | $e^x$ crece (azul); $e^{-x}$ decae (roja)
+EJ: Simplifica $\dfrac{e^{3x}\cdot e^{-x}}{(e^x)^2}$.
+> Exponentes: $3x-x-2x=0$.
+> $e^0=1$.
+OJO: $e^{a+b}=e^ae^b$, no $e^a+e^b$. Por eso la constante $e^{x+C}$ se vuelve $Ae^x$.
+E: ¿A qué se acerca $e^{-2t}$ cuando $t$ crece? || A 0. Es un término transitorio
+E: Factoriza $e^{2x}-e^x$ || $e^x(e^x-1)$ || eq(exp(2*x)-exp(x),exp(x)*(exp(x)-1))
+E: Resuelve $e^{2x}-3e^x+2=0$ || Con $u=e^x$: $u=1,2$; $x=0$ o $x=\ln2$ || exp(2*log(2))-3*exp(log(2))+2==0
+## ★ Logaritmos y sus propiedades
+$\log_ab=c$ significa $a^c=b$. El natural es $\ln x=\log_ex$, solo para $x>0$.
+$$\ln(ab)=\ln a+\ln b\qquad \ln\frac ab=\ln a-\ln b\qquad \ln a^n=n\ln a$$
+$$\ln e^x=x\qquad e^{\ln x}=x\qquad \log_ab=\frac{\ln b}{\ln a}$$
+EJ: Simplifica $e^{3\ln x}$ y $e^{-\ln x}$ ($x>0$).
+> $3\ln x=\ln x^3$, así $e^{\ln x^3}=x^3$.
+> $e^{\ln x^{-1}}=\frac1x$. Este paso es el del **factor integrante**.
+OJO: $\ln(a+b)$ no se separa, y $e^{3\ln x}$ no es $3x$.
+E: $\log_2 32$ || $5$ || 2**5==32
+E: Expande $\ln\dfrac{x^2\sqrt y}{z}$ || $2\ln x+\frac12\ln y-\ln z$
+E: Simplifica $e^{-2\ln(x+1)}$ || $\frac{1}{(x+1)^2}$ || eq(exp(-2*log(x+1)),1/(x+1)**2)
+## ★ Ecuaciones exponenciales y logarítmicas
+- Incógnita en el exponente: aísla la exponencial y aplica $\ln$.
+- Incógnita dentro del logaritmo: junta en un solo $\ln$ y aplica $e$. **Verifica** que los argumentos sean positivos.
+EJ: Resuelve $\ln x+\ln(x-3)=\ln10$.
+> $x(x-3)=10$.
+> $x^2-3x-10=0$: $x=5$ o $x=-2$.
+> $-2$ se descarta. Solución $x=5$.
+OJO: aísla antes de aplicar $\ln$. De $5e^{2x}=20$ pasa a $e^{2x}=4$.
+E: $5e^{2x}=20$ || $x=\frac{\ln4}2=\ln2$ || eq(5*exp(2*log(2)),20)
+E: $3^{x+1}=7$ || $x=\frac{\ln7}{\ln3}-1$ || near(3**(log(7)/log(3)),7)
+E: $\ln(2x-1)=3$ || $x=\frac{e^3+1}2$ || eq(2*(exp(3)+1)/2-1,exp(3))
+## ★ Crecimiento y decaimiento exponencial
+Cuando algo crece en proporción a lo que hay:
+$$y(t)=y_0e^{kt}$$
+- $k>0$: crecimiento; tiempo de duplicación $\frac{\ln2}{k}$.
+- $k<0$: decaimiento; vida media $\frac{\ln2}{|k|}$.
+EJ: Un cultivo pasa de 200 a 800 bacterias en 3 h. ¿Cuántas habrá en 5 h?
+> $800=200e^{3k}$, $k=\frac{\ln4}3$.
+> $y(5)=200\cdot4^{5/3}\approx2016$.
+OJO: no redondees $k$ temprano. Déjalo como $\frac{\ln4}{3}$ hasta el final.
+E: Una sustancia tiene vida media de 8 días. ¿Qué fracción queda a los 24? || Tres vidas medias: $\frac18$
+E: ¿Cuánto tarda en duplicarse un capital al 6 % anual continuo? || $\frac{\ln2}{0.06}\approx11.55$ años || near(log(2)/0.06,11.55,0.01)
+E: Quedan 30 g de 100 g después de 10 h. Halla $k$ || $k=\frac{\ln0.3}{10}\approx-0.1204$ || near(log(0.3)/10,-0.1204,0.0001)
+## Funciones hiperbólicas
+$$\operatorname{senh}x=\frac{e^x-e^{-x}}2\qquad \cosh x=\frac{e^x+e^{-x}}2\qquad \tanh x=\frac{\operatorname{senh}x}{\cosh x}$$
+Se parecen a las trigonométricas, pero con signos distintos: $\cosh^2x-\operatorname{senh}^2x=1$. El coseno hiperbólico es la forma de un cable colgante.
+G: sinh(x); cosh(x) | -3,3,-5,6 | $\operatorname{senh}x$ (azul) y $\cosh x$ (roja)
+EJ: Comprueba $\cosh^2x-\operatorname{senh}^2x=1$.
+> $\frac{(e^{2x}+2+e^{-2x})-(e^{2x}-2+e^{-2x})}4$.
+> $\frac44=1$.
+OJO: en la identidad va un **menos**, no un más.
+E: $\cosh0$ y $\operatorname{senh}0$ || $1$ y $0$
+E: Calcula $\operatorname{senh}(\ln2)$ || $\frac{2-\frac12}2=\frac34$ || eq(sinh(log(2)),R(3,4))
+E: Escribe $e^x$ con hiperbólicas || $\cosh x+\operatorname{senh}x$ || eq(sinh(x).rewrite(exp)+cosh(x).rewrite(exp),exp(x))

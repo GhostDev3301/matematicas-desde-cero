@@ -1,0 +1,189 @@
+# Trigonometría | De los triángulos a las ondas. Todo lo que oscila (resortes, circuitos, péndulos) se describe con senos y cosenos.
+## Grados y radianes
+Un **radián** es el ángulo que abarca un arco igual al radio. Una vuelta completa son $2\pi$ radianes, así que
+$$180°=\pi\ \text{rad}$$
+De grados a radianes multiplica por $\frac{\pi}{180}$; al revés, por $\frac{180}{\pi}$. En cálculo **siempre** se trabaja en radianes: solo así la derivada de $\operatorname{sen}x$ es $\cos x$.
+EJ: Convierte $150°$ a radianes y $\frac{5\pi}{4}$ a grados.
+> $150\cdot\frac{\pi}{180}=\frac{5\pi}{6}$.
+> $\frac{5\cdot180}{4}=225°$.
+OJO: revisa el modo de la calculadora (DEG o RAD) antes de cada examen.
+E: $75°$ en radianes || $\frac{5\pi}{12}$ || R(75,180)==R(5,12)
+E: $\frac{7\pi}{6}$ en grados || $210°$ || 7*180/6==210
+E: ¿En qué cuadrante está 2 radianes? || $2\approx114.6°$: segundo cuadrante || near(2*180/pi,114.6,0.05)
+## Razones trigonométricas en el triángulo rectángulo
+$$\operatorname{sen}\theta=\frac{\text{opuesto}}{\text{hipotenusa}}\qquad \cos\theta=\frac{\text{adyacente}}{\text{hipotenusa}}\qquad \tan\theta=\frac{\text{opuesto}}{\text{adyacente}}$$
+Y sus recíprocas: $\csc=\frac{1}{\operatorname{sen}}$, $\sec=\frac1{\cos}$, $\cot=\frac1{\tan}$.
+EJ: Si $\operatorname{sen}\theta=\frac35$ con $\theta$ agudo, halla $\cos\theta$ y $\tan\theta$.
+> Opuesto 3, hipotenusa 5; adyacente $\sqrt{25-9}=4$.
+> $\cos\theta=\frac45$ y $\tan\theta=\frac34$.
+OJO: opuesto y adyacente dependen del ángulo que mires. Dibuja el triángulo. Este dibujo es la base de la sustitución trigonométrica.
+E: Catetos 5 y 12. Halla $\operatorname{sen}$ del ángulo opuesto al 5 || $\frac{5}{13}$
+E: Desde 30 m de una torre se ve la punta a $60°$. ¿Altura? || $30\tan60°=30\sqrt3\approx52$ m || near(30*sqrt(3),52,0.1)
+E: Si $\tan\theta=x$ con $\theta$ agudo, halla $\cos\theta$ || Opuesto $x$, adyacente 1: $\frac{1}{\sqrt{1+x^2}}$ || near(cos(atan(2)),1/sqrt(5))
+## Ángulos notables (30, 45, 60)
+| $\theta$ | $0$ | $\frac\pi6$ | $\frac\pi4$ | $\frac\pi3$ | $\frac\pi2$ |
+| $\operatorname{sen}$ | $0$ | $\frac12$ | $\frac{\sqrt2}2$ | $\frac{\sqrt3}2$ | $1$ |
+| $\cos$ | $1$ | $\frac{\sqrt3}2$ | $\frac{\sqrt2}2$ | $\frac12$ | $0$ |
+| $\tan$ | $0$ | $\frac{\sqrt3}3$ | $1$ | $\sqrt3$ | no existe |
+
+Truco: el seno es $\frac{\sqrt0}{2},\frac{\sqrt1}{2},\frac{\sqrt2}{2},\frac{\sqrt3}{2},\frac{\sqrt4}{2}$, y el coseno es lo mismo al revés.
+EJ: Calcula $2\operatorname{sen}\frac\pi6+\tan^2\frac\pi3$.
+> $2\cdot\frac12=1$.
+> $(\sqrt3)^2=3$.
+> Total: 4.
+OJO: $\operatorname{sen}^2x$ significa $(\operatorname{sen}x)^2$, no $\operatorname{sen}(x^2)$.
+E: $\cos^2 45°+\operatorname{sen}^2 30°$ || $\frac12+\frac14=\frac34$ || cos(pi/4)**2+sin(pi/6)**2==R(3,4)
+E: $\tan\frac\pi6\cdot\tan\frac\pi3$ || $1$ || simplify(tan(pi/6)*tan(pi/3))==1
+E: $\sec\frac\pi3-\csc\frac\pi6$ || $2-2=0$ || sec(pi/3)-csc(pi/6)==0
+## ★ Círculo unitario y signos por cuadrante
+En el círculo de radio 1, el punto en el ángulo $\theta$ es $(\cos\theta,\operatorname{sen}\theta)$. Así el seno y el coseno quedan definidos para **cualquier** ángulo.
+- I: todas positivas. II: solo seno. III: solo tangente. IV: solo coseno.
+- **Ángulo de referencia:** el agudo con el eje $x$. Da el valor; el cuadrante da el signo.
+- $\operatorname{sen}(-\theta)=-\operatorname{sen}\theta$ y $\cos(-\theta)=\cos\theta$.
+F: circulo
+EJ: Halla $\operatorname{sen}\frac{4\pi}{3}$ y $\cos\frac{4\pi}{3}$.
+> Está en el III cuadrante; referencia $\frac{4\pi}{3}-\pi=\frac\pi3$.
+> $\operatorname{sen}=-\frac{\sqrt3}{2}$, $\cos=-\frac12$.
+OJO: apréndete $\cos(n\pi)=(-1)^n$ y $\operatorname{sen}(n\pi)=0$. Se usan mucho en series.
+E: $\cos\frac{5\pi}{6}$ || $-\frac{\sqrt3}{2}$ || cos(5*pi/6)==-sqrt(3)/2
+E: $\tan\frac{7\pi}{4}$ || $-1$ || tan(7*pi/4)==-1
+E: Si $\cos\theta=-\frac{5}{13}$ y $\theta$ está en III, halla $\operatorname{sen}\theta$ || $-\frac{12}{13}$ || 25+144==169
+## Gráficas de seno, coseno y tangente
+- $\operatorname{sen}x$ y $\cos x$: período $2\pi$, rango $[-1,1]$. El coseno es el seno corrido $\frac\pi2$ a la izquierda.
+- $\tan x$: período $\pi$, rango todos los reales, asíntotas verticales en $x=\frac\pi2+n\pi$.
+
+Seno pasa por el origen; coseno arranca en 1.
+G: sin(x); cos(x) | -6.5,6.5,-1.6,1.6 | Azul: seno. Rojo: coseno
+EJ: ¿Dónde vale cero $\operatorname{sen}x$ y dónde $\cos x$?
+> $\operatorname{sen}x=0$ en $x=n\pi$.
+> $\cos x=0$ en $x=\frac\pi2+n\pi$.
+OJO: $\operatorname{sen}x=2$ no tiene solución real: se sale del rango.
+E: Máximo de $\operatorname{sen}x$ en $[0,2\pi]$ y dónde ocurre || Vale 1 en $x=\frac\pi2$
+E: Dominio de $\tan x$ || Todos los reales menos $x=\frac\pi2+n\pi$
+E: ¿Cuántas veces vale cero $\cos x$ en $[0,4\pi]$? || Cuatro: $\frac\pi2,\frac{3\pi}2,\frac{5\pi}2,\frac{7\pi}2$
+## ★ Amplitud, periodo y fase
+$$y=A\operatorname{sen}(\omega x+\varphi)+D$$
+- **Amplitud** $|A|$; **período** $T=\frac{2\pi}{\omega}$; **desplazamiento** horizontal $-\frac{\varphi}{\omega}$; línea media $y=D$.
+
+Toda combinación con la misma $\omega$ es una sola onda:
+$$a\cos\omega t+b\operatorname{sen}\omega t=R\cos(\omega t-\delta),\quad R=\sqrt{a^2+b^2},\ \tan\delta=\frac ba$$
+(con $\delta$ en el cuadrante del punto $(a,b)$). Así se lee la amplitud de un resorte.
+G: 3*sin(2*x)+1; 1 | -3.5,3.5,-3,5 | $y=3\operatorname{sen}(2x)+1$: amplitud 3, período $\pi$
+EJ: Amplitud, período y desplazamiento de $y=3\operatorname{sen}\left(2x-\frac\pi2\right)+1$.
+> Amplitud 3, línea media $y=1$.
+> $T=\frac{2\pi}2=\pi$.
+> $2\left(x-\frac\pi4\right)$: se corre $\frac\pi4$ a la derecha.
+OJO: factoriza $\omega$ antes de leer el desplazamiento.
+E: Período de $\cos\frac x3$ || $6\pi$
+E: Amplitud de $3\cos2t+4\operatorname{sen}2t$ || $\sqrt{9+16}=5$
+E: Escribe una onda seno de amplitud 2 y período 4 || $y=2\operatorname{sen}\left(\frac\pi2x\right)$ || eq(2*pi/(pi/2),4)
+## ★ Identidades recíprocas, de cociente y pitagóricas
+$$\operatorname{sen}^2x+\cos^2x=1\qquad 1+\tan^2x=\sec^2x\qquad 1+\cot^2x=\csc^2x$$
+$$\tan x=\frac{\operatorname{sen}x}{\cos x}\qquad \cot x=\frac{\cos x}{\operatorname{sen}x}$$
+La segunda y la tercera salen de dividir la primera entre $\cos^2x$ y $\operatorname{sen}^2x$. No tienes que memorizar las tres.
+EJ: Simplifica $\dfrac{1-\cos^2x}{\operatorname{sen}x\cos x}$.
+> $\frac{\operatorname{sen}^2x}{\operatorname{sen}x\cos x}=\frac{\operatorname{sen}x}{\cos x}=\tan x$.
+OJO: $\operatorname{sen}x+\cos x$ no es 1. La identidad es con los cuadrados.
+E: Simplifica $\sec x\cos x-\cos^2x$ || $1-\cos^2x=\operatorname{sen}^2x$ || eq(sec(x)*cos(x)-cos(x)**2,sin(x)**2)
+E: Simplifica $(1+\tan^2x)\cos^2x$ || $1$ || eq((1+tan(x)**2)*cos(x)**2,1)
+E: Simplifica $\sqrt{9-9\operatorname{sen}^2\theta}$ con $\theta$ agudo || $3\cos\theta$ || eq(9-9*sin(x)**2,9*cos(x)**2)
+## ★ Suma y diferencia de ángulos
+$$\operatorname{sen}(a\pm b)=\operatorname{sen}a\cos b\pm\cos a\operatorname{sen}b$$
+$$\cos(a\pm b)=\cos a\cos b\mp\operatorname{sen}a\operatorname{sen}b$$
+$$\tan(a\pm b)=\frac{\tan a\pm\tan b}{1\mp\tan a\tan b}$$
+En el coseno el signo se **invierte**.
+EJ: Calcula $\cos75°$ exacto.
+> $\cos(45°+30°)=\frac{\sqrt2}2\cdot\frac{\sqrt3}2-\frac{\sqrt2}2\cdot\frac12$.
+> $\frac{\sqrt6-\sqrt2}{4}$.
+OJO: $\operatorname{sen}(a+b)\neq\operatorname{sen}a+\operatorname{sen}b$. El seno no es un factor que se reparte.
+E: $\operatorname{sen}15°$ || $\frac{\sqrt6-\sqrt2}{4}$ || near(sin(pi/12),(sqrt(6)-sqrt(2))/4)
+E: Simplifica $\operatorname{sen}\left(x+\frac\pi2\right)$ || $\cos x$ || eq(sin(x+pi/2),cos(x))
+E: Simplifica $\cos(\pi-x)$ || $-\cos x$ || eq(cos(pi-x),-cos(x))
+## ★ Ángulo doble y ángulo medio
+$$\operatorname{sen}2x=2\operatorname{sen}x\cos x\qquad \cos2x=\cos^2x-\operatorname{sen}^2x=2\cos^2x-1=1-2\operatorname{sen}^2x$$
+Al despejar salen las de **reducción de potencia**, que resuelven integrales:
+$$\operatorname{sen}^2x=\frac{1-\cos2x}{2}\qquad \cos^2x=\frac{1+\cos2x}{2}$$
+EJ: Si $\operatorname{sen}x=\frac35$ y $x$ es agudo, halla $\operatorname{sen}2x$ y $\cos2x$.
+> $\cos x=\frac45$.
+> $\operatorname{sen}2x=2\cdot\frac35\cdot\frac45=\frac{24}{25}$.
+> $\cos2x=1-2\cdot\frac9{25}=\frac7{25}$.
+OJO: $\operatorname{sen}2x\neq2\operatorname{sen}x$.
+E: Simplifica $\dfrac{\operatorname{sen}2x}{\operatorname{sen}x}$ || $2\cos x$ || eq(sin(2*x)/sin(x),2*cos(x))
+E: Escribe $\cos^23x$ sin cuadrados || $\frac{1+\cos6x}{2}$ || eq(cos(3*x)**2,(1+cos(6*x))/2)
+E: $\cos\frac\pi8$ exacto || $\sqrt{\frac{1+\frac{\sqrt2}2}{2}}=\frac{\sqrt{2+\sqrt2}}{2}$ || near(cos(pi/8),sqrt(2+sqrt(2))/2)
+## Identidades de producto a suma
+$$\operatorname{sen}a\cos b=\tfrac12[\operatorname{sen}(a+b)+\operatorname{sen}(a-b)]$$
+$$\cos a\cos b=\tfrac12[\cos(a-b)+\cos(a+b)]$$
+$$\operatorname{sen}a\operatorname{sen}b=\tfrac12[\cos(a-b)-\cos(a+b)]$$
+Se obtienen sumando o restando las fórmulas de $a\pm b$. Convierten productos difíciles de integrar en sumas fáciles.
+EJ: Escribe $\operatorname{sen}5x\cos3x$ como suma.
+> $\frac12[\operatorname{sen}8x+\operatorname{sen}2x]$.
+OJO: si queda $\operatorname{sen}(-2x)$, conviértelo en $-\operatorname{sen}2x$.
+E: $\cos4x\cos2x$ || $\frac12[\cos2x+\cos6x]$ || near((cos(4*x)*cos(2*x)).subs(x,0.7),((cos(2*x)+cos(6*x))/2).subs(x,0.7))
+E: $\operatorname{sen}3x\operatorname{sen}x$ || $\frac12[\cos2x-\cos4x]$ || near((sin(3*x)*sin(x)).subs(x,0.7),((cos(2*x)-cos(4*x))/2).subs(x,0.7))
+E: $\operatorname{sen}x\cos4x$ || $\frac12[\operatorname{sen}5x-\operatorname{sen}3x]$ || near((sin(x)*cos(4*x)).subs(x,0.7),((sin(5*x)-sin(3*x))/2).subs(x,0.7))
+## Demostración de identidades
+Trabaja **un solo lado** (el más complicado) hasta llegar al otro. Estrategias:
+- Pasa todo a senos y cosenos.
+- Suma fracciones con denominador común.
+- Factoriza o multiplica por el conjugado, por ejemplo $1-\operatorname{sen}x$.
+- Busca cuadrados para usar las pitagóricas.
+EJ: Demuestra $\dfrac{\cos x}{1-\operatorname{sen}x}=\sec x+\tan x$.
+> Multiplica arriba y abajo por $1+\operatorname{sen}x$: $\frac{\cos x(1+\operatorname{sen}x)}{1-\operatorname{sen}^2x}$.
+> $=\frac{\cos x(1+\operatorname{sen}x)}{\cos^2x}=\frac{1+\operatorname{sen}x}{\cos x}$.
+> $=\sec x+\tan x$.
+OJO: no pases términos de un lado al otro. Eso supone cierto lo que quieres demostrar.
+E: Demuestra $\tan x+\cot x=\sec x\csc x$ || $\frac{\operatorname{sen}^2x+\cos^2x}{\operatorname{sen}x\cos x}=\frac1{\operatorname{sen}x\cos x}=\sec x\csc x$ || near((tan(x)+cot(x)-sec(x)*csc(x)).subs(x,0.7),0)
+E: Demuestra $\cos^4x-\operatorname{sen}^4x=\cos2x$ || Diferencia de cuadrados: $(\cos^2x-\operatorname{sen}^2x)(1)=\cos2x$ || eq(cos(x)**4-sin(x)**4,cos(2*x))
+E: Demuestra $\dfrac{1-\cos2x}{\operatorname{sen}2x}=\tan x$ || $\frac{2\operatorname{sen}^2x}{2\operatorname{sen}x\cos x}=\tan x$ || near(((1-cos(2*x))/sin(2*x)-tan(x)).subs(x,0.7),0)
+## Ecuaciones trigonométricas
+1. Deja una sola función trigonométrica (usa identidades o factoriza).
+2. Halla las soluciones en una vuelta con el círculo unitario.
+3. Suma $2n\pi$ (seno y coseno) o $n\pi$ (tangente) para la solución general.
+EJ: Resuelve $2\operatorname{sen}^2x-\operatorname{sen}x-1=0$ en $[0,2\pi)$.
+> Con $u=\operatorname{sen}x$: $(2u+1)(u-1)=0$.
+> $\operatorname{sen}x=1$: $x=\frac\pi2$.
+> $\operatorname{sen}x=-\frac12$: $x=\frac{7\pi}6,\frac{11\pi}6$.
+OJO: no dividas entre $\operatorname{sen}x$ ni $\cos x$: perderías soluciones. Factoriza.
+E: $2\cos x=1$ en $[0,2\pi)$ || $\frac\pi3,\frac{5\pi}3$ || cos(5*pi/3)==R(1,2)
+E: $\operatorname{sen}2x=\cos x$ en $[0,2\pi)$ || $\cos x(2\operatorname{sen}x-1)=0$: $\frac\pi6,\frac\pi2,\frac{5\pi}6,\frac{3\pi}2$ || all(simplify(sin(2*v)-cos(v))==0 for v in [pi/6,pi/2,5*pi/6,3*pi/2])
+E: $\tan x=-1$, solución general || $x=\frac{3\pi}4+n\pi$ || tan(3*pi/4)==-1
+## ★ Funciones trigonométricas inversas
+Contestan "¿qué ángulo tiene este seno?". Para que sean funciones se restringe el rango:
+- $\arcsin x$ en $\left[-\frac\pi2,\frac\pi2\right]$; $\arccos x$ en $[0,\pi]$; $\arctan x$ en $\left(-\frac\pi2,\frac\pi2\right)$.
+
+Para simplificar $\cos(\arctan x)$ y parecidas, **dibuja el triángulo**.
+G: atan(x); 1.5708; -1.5708 | -8,8,-2.2,2.2 | $\arctan x$ se acerca a $\pm\frac\pi2$ sin llegar
+EJ: Calcula $\arccos\left(-\frac12\right)$ y simplifica $\operatorname{sen}(\arctan x)$.
+> Ángulo en $[0,\pi]$ con coseno $-\frac12$: $\frac{2\pi}3$.
+> Opuesto $x$, adyacente 1, hipotenusa $\sqrt{1+x^2}$: $\frac{x}{\sqrt{1+x^2}}$.
+OJO: $\operatorname{sen}^{-1}x$ es el arcoseno, no $\frac{1}{\operatorname{sen}x}$.
+E: $\arctan(-\sqrt3)$ || $-\frac\pi3$ || atan(-sqrt(3))==-pi/3
+E: $\cos\left(\arcsin\frac{4}{5}\right)$ || $\frac35$ || cos(asin(R(4,5)))==R(3,5)
+E: $\arcsin\left(\operatorname{sen}\frac{5\pi}6\right)$ || $\frac\pi6$, porque debe caer en $\left[-\frac\pi2,\frac\pi2\right]$ || asin(sin(5*pi/6))==pi/6
+## Ley de senos y ley de cosenos
+Sirven para triángulos **que no son rectángulos**:
+$$\frac{a}{\operatorname{sen}A}=\frac{b}{\operatorname{sen}B}=\frac{c}{\operatorname{sen}C}\qquad c^2=a^2+b^2-2ab\cos C$$
+- Senos: cuando conoces un lado y su ángulo opuesto.
+- Cosenos: cuando conoces LAL o LLL.
+- Área: $\frac12ab\operatorname{sen}C$.
+EJ: Lados 5 y 8 con ángulo de $60°$ entre ellos. Halla el tercero.
+> $c^2=25+64-2\cdot5\cdot8\cdot\frac12=49$.
+> $c=7$.
+OJO: con LLA la ley de senos puede dar **dos** triángulos, porque $\operatorname{sen}\theta=\operatorname{sen}(180°-\theta)$.
+E: $A=30°$, $B=45°$, $a=10$. Halla $b$ || $b=\frac{10\cdot\frac{\sqrt2}2}{\frac12}=10\sqrt2$ || eq(10*sin(pi/4)/sin(pi/6),10*sqrt(2))
+E: Lados 3, 5 y 7. Halla el ángulo mayor || $\cos C=\frac{9+25-49}{30}=-\frac12$: $120°$ || R(9+25-49,30)==R(-1,2)
+E: Área del triángulo con lados 6 y 10 y ángulo $30°$ entre ellos || $\frac12\cdot60\cdot\frac12=15$
+## ★ Forma polar de complejos y fórmula de Euler
+$$e^{i\theta}=\cos\theta+i\operatorname{sen}\theta$$
+Todo complejo se escribe $z=re^{i\theta}$, con $r=\sqrt{a^2+b^2}$ y $\theta$ su ángulo. Multiplicar: multiplica módulos y suma ángulos. **De Moivre:** $z^n=r^ne^{in\theta}$.
+
+Es la razón de que las raíces complejas $\alpha\pm\beta i$ produzcan soluciones $e^{\alpha x}\cos\beta x$ y $e^{\alpha x}\operatorname{sen}\beta x$:
+$$e^{(\alpha+\beta i)x}=e^{\alpha x}(\cos\beta x+i\operatorname{sen}\beta x)$$
+EJ: Calcula $(1+i)^8$.
+> $r=\sqrt2$, $\theta=\frac\pi4$.
+> $(\sqrt2)^8e^{i\,2\pi}=16$.
+OJO: halla $\theta$ mirando el cuadrante. $\arctan$ solo no distingue $1+i$ de $-1-i$.
+E: Forma polar de $-2i$ || $2e^{-i\pi/2}$ || eq(2*exp(-I*pi/2),-2*I)
+E: $e^{i\pi}$ || $-1$ || exp(I*pi)==-1
+E: Escribe $e^{(-1+3i)x}$ con senos y cosenos || $e^{-x}(\cos3x+i\operatorname{sen}3x)$

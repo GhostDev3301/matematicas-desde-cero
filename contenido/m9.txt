@@ -1,0 +1,365 @@
+# Ecuaciones diferenciales | La meta. Cada tipo de ecuación tiene su método; la habilidad principal es reconocer cuál tienes enfrente.
+## Clasificación: orden, grado y linealidad
+Una **ecuación diferencial** relaciona una función desconocida con sus derivadas.
+- **Ordinaria** (una variable independiente) o **parcial** (varias).
+- **Orden:** el de la derivada más alta. **Grado:** el exponente de esa derivada, cuando la ecuación es polinómica en las derivadas.
+- **Lineal:** $y$ y sus derivadas aparecen a la primera potencia, sin multiplicarse entre sí ni meterse en funciones:
+$$a_n(x)y^{(n)}+\cdots+a_1(x)y'+a_0(x)y=g(x)$$
+Si $g=0$ es **homogénea**.
+EJ: Clasifica $x^2y''+\operatorname{sen}(x)\,y'-y=e^x$.
+> Orden 2.
+> Lineal: los coeficientes dependen solo de $x$.
+> No homogénea, por $e^x$.
+OJO: las $x$ pueden aparecer como quieran. La linealidad se juzga por la $y$.
+E: Clasifica $y'+y^2=x$ || Orden 1, no lineal (por $y^2$)
+E: Clasifica $y'''-2y'=0$ || Orden 3, lineal, homogénea
+E: Clasifica $yy''=1$ || Orden 2, no lineal (producto $y\,y''$)
+## Solución general, particular y valor inicial
+- **General:** la familia con tantas constantes como el orden.
+- **Particular:** una sola, con las constantes fijadas.
+- **Problema de valor inicial (PVI):** la ecuación más condiciones en un mismo punto, como $y(0)=1$, $y'(0)=0$.
+
+Comprobar una solución es derivar y reemplazar. Hazlo siempre.
+G: exp(-x); 2*exp(-x); -exp(-x); 0.5*exp(-x) | -1.5,3,-4,5 | Algunas soluciones de $y'=-y$: $y=Ce^{-x}$
+EJ: $y=c_1e^x+c_2e^{-x}$ resuelve $y''=y$. Halla la que cumple $y(0)=3$, $y'(0)=1$.
+> $c_1+c_2=3$ y $c_1-c_2=1$.
+> $c_1=2$, $c_2=1$.
+> $y=2e^x+e^{-x}$.
+OJO: aplica las condiciones al **final**, sobre la solución completa.
+E: Verifica que $y=x^2+Cx$ cumple $xy'-y=x^2$ || $2x^2+Cx-x^2-Cx=x^2$ || eq(x*diff(x**2+a*x,x)-x**2-a*x,x**2)
+E: $y=Ce^{3x}$, $y(0)=5$ || $C=5$
+E: ¿Para qué $m$ resuelve $e^{mx}$ la ecuación $y''-5y'+6y=0$? || $m^2-5m+6=0$: $m=2,3$ || 4-10+6==0 and 9-15+6==0
+## Existencia y unicidad
+Para $y'=f(x,y)$, $y(x_0)=y_0$: si $f$ y $\frac{\partial f}{\partial y}$ son **continuas** alrededor de $(x_0,y_0)$, hay **una única** solución cerca de $x_0$.
+Consecuencia visual: donde se cumple, las curvas solución **no se cruzan**.
+Para lineales es mejor: la solución existe en todo el intervalo donde los coeficientes de la forma estándar son continuos.
+EJ: ¿Garantiza el teorema solución única para $y'=3y^{2/3}$, $y(0)=0$?
+> $\frac{\partial f}{\partial y}=2y^{-1/3}$ no es continua en $y=0$.
+> No garantiza. De hecho hay al menos dos: $y=0$ y $y=x^3$.
+OJO: si las hipótesis fallan, el teorema no dice nada; no prueba que haya varias soluciones.
+E: ¿Solución única para $y'=x^2+y^2$, $y(0)=1$? || Sí: $f$ y $f_y=2y$ son continuas
+E: ¿En qué intervalo existe con seguridad la solución de $(x-3)y'+y=x$, $y(0)=1$? || $(-\infty,3)$, que contiene al 0
+E: ¿Se garantiza unicidad para $y'=\sqrt y$, $y(0)=0$? || No: $f_y=\frac1{2\sqrt y}$ no existe en 0
+## Campos de direcciones
+La ecuación $y'=f(x,y)$ da la **pendiente** en cada punto. Dibuja un segmentito con esa pendiente en muchos puntos y verás el flujo: las soluciones son las curvas que lo siguen. Sirve para entender una ecuación sin resolverla.
+Si es **autónoma**, $y'=f(y)$, los **equilibrios** son las raíces de $f(y)=0$. Es estable si las soluciones vecinas se acercan e inestable si se alejan.
+F: campo
+EJ: Analiza $y'=y(2-y)$.
+> Equilibrios: $y=0$, $y=2$.
+> Entre 0 y 2, $y'>0$: sube. Sobre 2, $y'<0$: baja.
+> $y=2$ estable, $y=0$ inestable.
+OJO: un equilibrio es una solución constante, no un punto de la gráfica.
+E: Pendiente de $y'=x-y$ en $(2,1)$ || $1$
+E: Equilibrios y estabilidad de $y'=y^2-4$ || $-2$ estable, $2$ inestable
+E: ¿Dónde tienen pendiente cero las soluciones de $y'=x-y$? || En la recta $y=x$ (una isoclina)
+## Variables separables
+Si puedes escribir $\frac{dy}{dx}=g(x)\,h(y)$, pasa todo lo de $y$ a un lado y lo de $x$ al otro, e integra:
+$$\int\frac{dy}{h(y)}=\int g(x)\,dx+C$$
+EJ: Resuelve $\dfrac{dy}{dx}=xy$, $y(0)=3$.
+> $\frac{dy}y=x\,dx$.
+> $\ln|y|=\frac{x^2}2+C$.
+> $y=Ae^{x^2/2}$, y $y(0)=3$ da $A=3$.
+> $y=3e^{x^2/2}$.
+OJO: la $C$ se pone **al integrar**, no al final. Y al dividir entre $h(y)$ puedes perder soluciones constantes: revisa $h(y)=0$.
+E: $y'=\dfrac xy$ || $y^2=x^2+C$
+E: $y'=y^2$, $y(0)=1$ || $-\frac1y=x-1$: $y=\frac1{1-x}$ || ode(1/(1-x),lambda Y:diff(Y,x)-Y**2)
+E: $y'=e^{x-y}$ || $e^y=e^x+C$: $y=\ln(e^x+C)$ || ode(log(exp(x)+a),lambda Y:diff(Y,x)-exp(x)*exp(-Y))
+## Ecuaciones homogéneas
+Aquí "homogénea" significa que $y'$ depende solo de $\frac yx$: todos los términos tienen el **mismo grado**. Sustituye
+$$y=ux,\qquad \frac{dy}{dx}=u+x\frac{du}{dx}$$
+y queda separable. Al final regresa con $u=\frac yx$.
+EJ: Resuelve $y'=\dfrac{x+y}x$.
+> $y'=1+\frac yx$.
+> $u+xu'=1+u$, así $u'=\frac1x$.
+> $u=\ln|x|+C$.
+> $y=x\ln|x|+Cx$.
+OJO: no la confundas con "lineal homogénea" (lado derecho 0). Son dos significados distintos de la misma palabra.
+E: ¿Es homogénea $y'=\dfrac{x^2+y^2}{xy}$? || Sí: todo es de grado 2
+E: Resuelve $y'=\dfrac{x^2+y^2}{xy}$ || $xu'=\frac1u$, $\frac{u^2}2=\ln|x|+C$: $y^2=x^2(2\ln|x|+C)$ || ode(x*sqrt(2*log(x)+a),lambda Y:diff(Y,x)-(x**2+Y**2)/(x*Y))
+E: Resuelve $y'=\dfrac{y}{x}+e^{-y/x}$ || $e^udu=\frac{dx}x$: $y=x\ln(\ln|x|+C)$ || ode(x*log(log(x)+a),lambda Y:diff(Y,x)-Y/x-exp(-Y/x))
+## Ecuaciones exactas
+$M(x,y)\,dx+N(x,y)\,dy=0$ es **exacta** si
+$$\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$$
+Entonces existe $F$ con $F_x=M$, $F_y=N$, y la solución es $F(x,y)=C$.
+1. Integra $M$ en $x$: $F=\int M\,dx+g(y)$.
+2. Deriva en $y$, iguala a $N$ y despeja $g'(y)$.
+3. Integra $g'$ y escribe $F=C$.
+EJ: Resuelve $(2xy+3)\,dx+(x^2+4y)\,dy=0$.
+> $M_y=2x=N_x$: exacta.
+> $F=x^2y+3x+g(y)$.
+> $x^2+g'=x^2+4y$, $g=2y^2$.
+> $x^2y+3x+2y^2=C$.
+OJO: $g'(y)$ no puede contener $x$. Si queda alguna, hay un error o no era exacta.
+E: ¿Es exacta $(y+x)dx+(x-y)dy=0$? || $1=1$: sí
+E: Resuelve la anterior || $xy+\frac{x^2}2-\frac{y^2}2=C$ || eq(diff(x*y+x**2/2-y**2/2,x),y+x) and eq(diff(x*y+x**2/2-y**2/2,y),x-y)
+E: $(e^y+2x)dx+(xe^y-1)dy=0$ || $xe^y+x^2-y=C$ || eq(diff(x*exp(y)+x**2-y,y),x*exp(y)-1) and eq(diff(x*exp(y)+x**2-y,x),exp(y)+2*x)
+## Factor integrante
+Si $M\,dx+N\,dy=0$ no es exacta, a veces se vuelve exacta al multiplicarla por $\mu$:
+- Si $\dfrac{M_y-N_x}N$ depende solo de $x$: $\mu=e^{\int\frac{M_y-N_x}Ndx}$.
+- Si $\dfrac{N_x-M_y}M$ depende solo de $y$: $\mu=e^{\int\frac{N_x-M_y}Mdy}$.
+EJ: Resuelve $(3xy+y^2)\,dx+(x^2+xy)\,dy=0$.
+> $M_y=3x+2y$, $N_x=2x+y$.
+> $\frac{x+y}{x(x+y)}=\frac1x$, $\mu=x$.
+> $(3x^2y+xy^2)dx+(x^3+x^2y)dy=0$, exacta.
+> $x^3y+\frac{x^2y^2}2=C$.
+OJO: después de multiplicar, comprueba otra vez la exactitud. Es una revisión de diez segundos.
+E: Factor integrante de $y\,dx-x\,dy=0$ que depende solo de $x$ || $\frac{1+1}{-x}$: $\mu=\frac1{x^2}$ || eq(diff(y/x**2,y),diff(-x/x**2,x))
+E: Resuelve $y\,dx-x\,dy=0$ || $\frac yx=C$: rectas $y=Cx$
+E: Resuelve $(2y^2+3x)dx+2xy\,dy=0$ || $\mu=x$: $x^2y^2+x^3=C$ || eq(diff(x**2*y**2+x**3,x),x*(2*y**2+3*x)) and eq(diff(x**2*y**2+x**3,y),2*x**2*y)
+## Lineales de primer orden
+Forma estándar: $y'+P(x)\,y=Q(x)$.
+1. Factor integrante $\mu=e^{\int P\,dx}$ (sin $C$).
+2. Al multiplicar, el lado izquierdo se vuelve $(\mu y)'$.
+3. Integra: $$y=\frac1\mu\left(\int\mu\,Q\,dx+C\right)$$
+EJ: Resuelve $xy'+2y=x^3$, $x>0$.
+> Estándar: $y'+\frac2xy=x^2$.
+> $\mu=e^{2\ln x}=x^2$.
+> $(x^2y)'=x^4$, $x^2y=\frac{x^5}5+C$.
+> $y=\frac{x^3}5+\frac C{x^2}$.
+OJO: divide primero para que $y'$ quede con coeficiente 1. Y la $C$ también se divide entre $\mu$.
+E: $y'+3y=6$ || $y=2+Ce^{-3x}$ || ode(2+a*exp(-3*x),lambda Y:diff(Y,x)+3*Y-6)
+E: $y'-y=e^{2x}$, $y(0)=0$ || $y=e^{2x}-e^x$ || ode(exp(2*x)-exp(x),lambda Y:diff(Y,x)-Y-exp(2*x))
+E: $y'+2xy=x$ || $\mu=e^{x^2}$: $y=\frac12+Ce^{-x^2}$ || ode(R(1,2)+a*exp(-x**2),lambda Y:diff(Y,x)+2*x*Y-x)
+## Ecuación de Bernoulli
+$$y'+P(x)\,y=Q(x)\,y^n,\quad n\neq0,1$$
+No es lineal, pero con $v=y^{1-n}$ se vuelve lineal:
+$$v'+(1-n)P\,v=(1-n)Q$$
+EJ: Resuelve $y'+\dfrac yx=y^2$ ($x>0$).
+> $n=2$, $v=y^{-1}$.
+> $v'-\frac1xv=-1$.
+> $\mu=\frac1x$: $\left(\frac vx\right)'=-\frac1x$, $v=x(C-\ln x)$.
+> $y=\frac1{x(C-\ln x)}$.
+OJO: si $n>0$, $y=0$ también es solución y se pierde al dividir.
+E: ¿Qué $v$ usas en $y'-2y=y^3$? || $v=y^{-2}$
+E: Resuelve $y'-y=-y^2$ || $v'+v=1$, $v=1+Ce^{-x}$: $y=\frac1{1+Ce^{-x}}$. Es la curva logística || ode(1/(1+a*exp(-x)),lambda Y:diff(Y,x)-Y+Y**2)
+E: Resuelve $y'+y=\dfrac{e^{-x}}{y}$ (deja $y^2$) || $v=y^2$: $v'+2v=2e^{-x}$, $y^2=2e^{-x}+Ce^{-2x}$ || ode(2*exp(-x)+a*exp(-2*x),lambda V:diff(V,x)+2*V-2*exp(-x))
+## Aplicaciones: población, enfriamiento y mezclas
+Traduce "la razón de cambio de…" como $\frac{d}{dt}$:
+- **Crecimiento:** $\frac{dP}{dt}=kP$. **Logístico:** $\frac{dP}{dt}=kP\left(1-\frac PM\right)$, con solución $P=\frac{M}{1+Ae^{-kt}}$.
+- **Enfriamiento de Newton:** $\frac{dT}{dt}=-k(T-T_a)$, así $T=T_a+(T_0-T_a)e^{-kt}$.
+- **Mezclas:** $\frac{dA}{dt}=(\text{lo que entra})-(\text{lo que sale})$, y lo que sale es $\frac{A}{V}\cdot$ caudal.
+G: 10/(1+9*exp(-x)); 10 | -1,8,-1,12 | Crecimiento logístico con capacidad $M=10$
+EJ: Un tanque de 100 L tiene agua pura. Entran 5 L/min con 2 g/L de sal y salen 5 L/min. Halla $A(t)$.
+> $\frac{dA}{dt}=10-\frac{5A}{100}=10-\frac A{20}$.
+> $A=200+Ce^{-t/20}$, con $A(0)=0$.
+> $A=200(1-e^{-t/20})$ g.
+OJO: si entra y sale distinto caudal, el volumen cambia: $V(t)=V_0+(\text{entra}-\text{sale})t$.
+E: Un café a 90 °C en un cuarto a 20 °C está a 60 °C a los 10 min. ¿Cuándo llega a 40 °C? || $e^{-10k}=\frac47$; $t=\frac{10\ln(7/2)}{\ln(7/4)}\approx22.4$ min || near(10*log(3.5)/log(1.75),22.4,0.05)
+E: Para el logístico, ¿con qué tamaño crece más rápido la población? || $P=\frac M2$
+E: En el ejemplo del tanque, ¿cuánta sal hay a largo plazo? || 200 g, la concentración de entrada por 100 L
+## Método de Euler
+Si no se puede resolver, se aproxima dando pasos cortos por la tangente:
+$$x_{n+1}=x_n+h\qquad y_{n+1}=y_n+h\,f(x_n,y_n)$$
+Paso $h$ más pequeño, menor error (el error global es más o menos proporcional a $h$). Mejoras: Euler mejorado y Runge-Kutta de orden 4.
+F: euler
+EJ: $y'=x+y$, $y(0)=1$. Aproxima $y(0.2)$ con $h=0.1$.
+> $y_1=1+0.1(0+1)=1.1$.
+> $y_2=1.1+0.1(0.1+1.1)=1.22$.
+> Exacto: $2e^{0.2}-1.2\approx1.243$.
+OJO: usa el $x_n$ y el $y_n$ **anteriores** en $f$, los dos.
+E: $y'=2y$, $y(0)=1$, $h=0.5$. Aproxima $y(1)$ || $1\to2\to4$ (exacto: $e^2\approx7.39$) || 2+0.5*4==4
+E: $y'=x$, $y(0)=0$, $h=1$. Aproxima $y(2)$ || $0\to0\to1$ (exacto: 2)
+E: ¿Qué pasa con el error si reduces $h$ a la mitad? || Se reduce aproximadamente a la mitad
+## Segundo orden: principio de superposición
+Para la **homogénea lineal** $y''+P(x)y'+Q(x)y=0$: si $y_1$ y $y_2$ son soluciones, también lo es
+$$y=c_1y_1+c_2y_2$$
+y si son **linealmente independientes**, esa es la solución general.
+Para la **no homogénea** $y''+Py'+Qy=g(x)$, la general es $y=y_h+y_p$: la homogénea más **una** solución particular.
+EJ: Halla la general de $y''-y=-3$ sabiendo que $e^x$ y $e^{-x}$ resuelven la homogénea.
+> Prueba $y_p=A$: $-A=-3$, $A=3$.
+> $y=c_1e^x+c_2e^{-x}+3$.
+OJO: la superposición simple no vale en ecuaciones no lineales, ni sumando dos soluciones de una no homogénea.
+E: $\cos2x$ y $\operatorname{sen}2x$ resuelven $y''+4y=0$. Escribe la general || $c_1\cos2x+c_2\operatorname{sen}2x$ || ode(a*cos(2*x)+b*sin(2*x),lambda Y:diff(Y,x,2)+4*Y)
+E: ¿Es $c_1e^x+c_2\,5e^x$ la general de $y''-y=0$? || No: las dos son múltiplos, falta $e^{-x}$
+E: Si $y_{p1}$ resuelve con $g_1$ y $y_{p2}$ con $g_2$, ¿qué resuelve $y_{p1}+y_{p2}$? || La ecuación con $g_1+g_2$
+## Wronskiano
+$$W(y_1,y_2)=\begin{vmatrix}y_1&y_2\\y_1'&y_2'\end{vmatrix}=y_1y_2'-y_1'y_2$$
+Si $y_1,y_2$ son soluciones de la misma ecuación lineal homogénea (con coeficientes continuos en el intervalo): $W\neq0$ si y solo si son **independientes**. **Abel:** $W=Ce^{-\int P\,dx}$, así que nunca es cero o siempre lo es.
+EJ: Wronskiano de $e^{2x}$ y $e^{3x}$.
+> $e^{2x}\cdot3e^{3x}-2e^{2x}e^{3x}$.
+> $e^{5x}\neq0$: independientes.
+OJO: lo de "$W=0$ implica dependientes" vale para **soluciones** de una ecuación lineal, no para funciones cualesquiera.
+E: $W(\cos x,\operatorname{sen}x)$ || $\cos^2x+\operatorname{sen}^2x=1$
+E: $W(e^x,xe^x)$ || $e^{2x}$ || eq(exp(x)*diff(x*exp(x),x)-exp(x)*x*exp(x),exp(2*x))
+E: $W(x,x^2)$ || $2x^2-x^2=x^2$
+## Reducción de orden
+Si ya conoces una solución $y_1$ de $y''+P(x)y'+Q(x)y=0$, la segunda es
+$$y_2=y_1\int\frac{e^{-\int P\,dx}}{y_1^2}\,dx$$
+Viene de probar $y=u(x)\,y_1$ y reducir a una ecuación de primer orden en $u'$.
+EJ: $y_1=x$ resuelve $x^2y''-xy'+y=0$. Halla $y_2$ ($x>0$).
+> Estándar: $P=-\frac1x$, $e^{-\int P}=x$.
+> $y_2=x\int\frac x{x^2}dx=x\ln x$.
+> $y=c_1x+c_2x\ln x$.
+OJO: pon la ecuación en forma estándar antes de leer $P$.
+E: $y_1=e^{2x}$ en $y''-4y'+4y=0$ || $y_2=xe^{2x}$ || ode(x*exp(2*x),lambda Y:diff(Y,x,2)-4*diff(Y,x)+4*Y)
+E: $y_1=e^x$ en $y''-y=0$ || $e^x\int e^{-2x}dx=-\frac12e^{-x}$: sirve $e^{-x}$
+E: $y_1=x^2$ en $x^2y''-3xy'+4y=0$ || $y_2=x^2\ln x$ || ode(x**2*log(x),lambda Y:x**2*diff(Y,x,2)-3*x*diff(Y,x)+4*Y)
+## Coeficientes constantes (raíces reales, repetidas y complejas)
+Para $ay''+by'+cy=0$ prueba $y=e^{mx}$ y queda la **ecuación característica** $am^2+bm+c=0$:
+| Raíces | Solución general |
+| Reales distintas $m_1,m_2$ | $c_1e^{m_1x}+c_2e^{m_2x}$ |
+| Repetida $m$ | $c_1e^{mx}+c_2xe^{mx}$ |
+| Complejas $\alpha\pm\beta i$ | $e^{\alpha x}(c_1\cos\beta x+c_2\operatorname{sen}\beta x)$ |
+
+En orden superior es igual: cada raíz aporta su solución, y las repetidas llevan $x,x^2,\ldots$
+G: exp(-0.3*x)*cos(3*x); exp(-0.3*x); -exp(-0.3*x) | -0.5,8,-1.3,1.3 | Raíces complejas con parte real negativa: oscila y se apaga
+EJ: Resuelve $y''+2y'+5y=0$, $y(0)=1$, $y'(0)=1$.
+> $m=-1\pm2i$.
+> $y=e^{-x}(c_1\cos2x+c_2\operatorname{sen}2x)$, $c_1=1$.
+> $y'(0)=-c_1+2c_2=1$, $c_2=1$.
+> $y=e^{-x}(\cos2x+\operatorname{sen}2x)$.
+OJO: el signo de $\alpha$ y el valor de $\beta$ sin la $i$. $\beta$ va dentro del seno y el coseno.
+E: $y''-y'-6y=0$ || $m=3,-2$: $c_1e^{3x}+c_2e^{-2x}$ || ode(a*exp(3*x)+b*exp(-2*x),lambda Y:diff(Y,x,2)-diff(Y,x)-6*Y)
+E: $y''+6y'+9y=0$ || $m=-3$ doble: $e^{-3x}(c_1+c_2x)$ || ode(exp(-3*x)*(a+b*x),lambda Y:diff(Y,x,2)+6*diff(Y,x)+9*Y)
+E: $y'''-y'=0$ || $m=0,1,-1$: $c_1+c_2e^x+c_3e^{-x}$ || ode(3+a*exp(x)+b*exp(-x),lambda Y:diff(Y,x,3)-diff(Y,x))
+## Coeficientes indeterminados
+Para $ay''+by'+cy=g(x)$ cuando $g$ es polinomio, exponencial, seno/coseno o sus productos: propón $y_p$ con la **misma forma** y halla los coeficientes.
+| $g(x)$ | Propuesta |
+| polinomio de grado $n$ | polinomio **completo** de grado $n$ |
+| $e^{ax}$ | $Ae^{ax}$ |
+| $\operatorname{sen}bx$ o $\cos bx$ | $A\cos bx+B\operatorname{sen}bx$ |
+
+**Regla de modificación:** si algún término de la propuesta ya está en $y_h$, multiplica por $x$ (o $x^2$).
+EJ: Resuelve $y''-3y'+2y=4e^{2x}$.
+> $y_h=c_1e^x+c_2e^{2x}$.
+> $e^{2x}$ ya está: $y_p=Axe^{2x}$.
+> $y_p'=A(1+2x)e^{2x}$, $y_p''=A(4+4x)e^{2x}$.
+> Queda $A=4$: $y=c_1e^x+c_2e^{2x}+4xe^{2x}$.
+OJO: halla **primero** $y_h$. Sin ella no sabes si hay que multiplicar por $x$. Y propón seno y coseno juntos.
+E: $y''+y=x^2$ (solo $y_p$) || $x^2-2$ || ode(x**2-2,lambda Y:diff(Y,x,2)+Y-x**2)
+E: $y''-y=3e^{2x}$ (solo $y_p$) || $4A-A=3$: $e^{2x}$ || ode(exp(2*x),lambda Y:diff(Y,x,2)-Y-3*exp(2*x))
+E: $y''+4y=\cos2x$ (solo $y_p$) || Resonancia: $\frac x4\operatorname{sen}2x$ || ode(x*sin(2*x)/4,lambda Y:diff(Y,x,2)+4*Y-cos(2*x))
+## Variación de parámetros
+Sirve para **cualquier** $g(x)$, incluso $\tan x$ o $\frac{e^x}x$. Con la ecuación en forma estándar $y''+Py'+Qy=g$ y $y_1,y_2$ de la homogénea:
+$$y_p=-y_1\int\frac{y_2\,g}{W}dx+y_2\int\frac{y_1\,g}{W}dx$$
+EJ: Resuelve $y''+y=\sec x$.
+> $y_1=\cos x$, $y_2=\operatorname{sen}x$, $W=1$.
+> $-\cos x\int\tan x\,dx=\cos x\ln|\cos x|$.
+> $\operatorname{sen}x\int1\,dx=x\operatorname{sen}x$.
+> $y=c_1\cos x+c_2\operatorname{sen}x+\cos x\ln|\cos x|+x\operatorname{sen}x$.
+OJO: si el coeficiente de $y''$ no es 1, divide todo antes de leer $g$.
+E: $y''-2y'+y=\dfrac{e^x}x$ (solo $y_p$, $x>0$) || $W=e^{2x}$: $-xe^x+xe^x\ln x$; basta $xe^x\ln x$ || ode(x*exp(x)*log(x),lambda Y:diff(Y,x,2)-2*diff(Y,x)+Y-exp(x)/x)
+E: ¿Qué método usas para $y''+y=\tan x$? || Variación: $\tan x$ no sirve para indeterminados
+E: $y''-y=e^x$ por variación (solo $y_p$) || $\frac x2e^x$ (más un múltiplo de $e^x$ que se absorbe) || ode(x*exp(x)/2,lambda Y:diff(Y,x,2)-Y-exp(x))
+## Ecuación de Cauchy-Euler
+$$ax^2y''+bxy'+cy=0\qquad(x>0)$$
+La potencia de $x$ iguala el orden de la derivada. Prueba $y=x^m$ y queda $am(m-1)+bm+c=0$:
+- Reales distintas: $c_1x^{m_1}+c_2x^{m_2}$.
+- Repetida: $x^m(c_1+c_2\ln x)$.
+- Complejas: $x^\alpha[c_1\cos(\beta\ln x)+c_2\operatorname{sen}(\beta\ln x)]$.
+EJ: Resuelve $x^2y''-2xy'-4y=0$.
+> $m(m-1)-2m-4=m^2-3m-4=0$.
+> $m=4,-1$.
+> $y=c_1x^4+c_2x^{-1}$.
+OJO: la auxiliar es $am^2+(b-a)m+c$, no $am^2+bm+c$.
+E: $x^2y''+xy'-9y=0$ || $m^2=9$: $c_1x^3+c_2x^{-3}$ || ode(a*x**3+b*x**-3,lambda Y:x**2*diff(Y,x,2)+x*diff(Y,x)-9*Y)
+E: $x^2y''-3xy'+4y=0$ || $(m-2)^2=0$: $x^2(c_1+c_2\ln x)$ || ode(x**2*(a+b*log(x)),lambda Y:x**2*diff(Y,x,2)-3*x*diff(Y,x)+4*Y)
+E: $x^2y''+xy'+4y=0$ || $m=\pm2i$: $c_1\cos(2\ln x)+c_2\operatorname{sen}(2\ln x)$ || ode(a*cos(2*log(x))+b*sin(2*log(x)),lambda Y:x**2*diff(Y,x,2)+x*diff(Y,x)+4*Y)
+## Aplicaciones: resortes y circuitos RLC
+**Resorte:** $mx''+\beta x'+kx=f(t)$ (masa, fricción, rigidez, fuerza externa).
+**Circuito en serie:** $Lq''+Rq'+\frac1Cq=E(t)$, con $i=q'$. Es la misma ecuación con otros nombres.
+Sin fuerza externa y con fricción:
+- $\beta^2>4mk$: **sobreamortiguado**, vuelve sin oscilar.
+- $\beta^2=4mk$: **crítico**, el regreso más rápido sin oscilar.
+- $\beta^2<4mk$: **subamortiguado**, oscila y se apaga.
+
+Sin fricción, frecuencia natural $\omega=\sqrt{\frac km}$. **Resonancia:** si la fuerza oscila con esa misma $\omega$, la amplitud crece sin límite.
+F: resorte
+EJ: $m=1$ kg, $k=9$ N/m, sin fricción, se suelta desde $x(0)=2$ m. Halla $x(t)$.
+> $x''+9x=0$: $x=c_1\cos3t+c_2\operatorname{sen}3t$.
+> $x(0)=2$, $x'(0)=0$: $c_1=2$, $c_2=0$.
+> $x=2\cos3t$, período $\frac{2\pi}3$ s.
+OJO: "se suelta" significa velocidad inicial 0. "Se lanza" no.
+E: Clasifica $x''+4x'+3x=0$ || $16>12$: sobreamortiguado
+E: ¿Qué $\beta$ da amortiguamiento crítico con $m=1$, $k=16$? || $\beta^2=64$: $\beta=8$
+E: $L=1$ H, $R=2$ Ω, $C=\frac15$ F, $E=0$. ¿Cómo se comporta la carga? || $m=-1\pm2i$: oscila y se apaga
+## Transformada de Laplace
+$$\mathcal L\{f(t)\}=F(s)=\int_0^\infty e^{-st}f(t)\,dt$$
+Convierte derivadas en multiplicaciones: el cálculo se vuelve álgebra. Es lineal.
+| $f(t)$ | $F(s)$ | $f(t)$ | $F(s)$ |
+| $1$ | $\frac1s$ | $\operatorname{sen}bt$ | $\frac b{s^2+b^2}$ |
+| $t^n$ | $\frac{n!}{s^{n+1}}$ | $\cos bt$ | $\frac s{s^2+b^2}$ |
+| $e^{at}$ | $\frac1{s-a}$ | $te^{at}$ | $\frac1{(s-a)^2}$ |
+EJ: $\mathcal L\{3t^2-2e^{-t}+\cos4t\}$.
+> $3\cdot\frac2{s^3}-\frac2{s+1}+\frac s{s^2+16}$.
+> $\frac6{s^3}-\frac2{s+1}+\frac s{s^2+16}$.
+OJO: la transformada de un producto **no** es el producto de las transformadas.
+E: $\mathcal L\{5+\operatorname{sen}2t\}$ || $\frac5s+\frac2{s^2+4}$ || lap(5+sin(2*t),5/s+2/(s**2+4))
+E: $\mathcal L\{(t+1)^2\}$ || $\frac2{s^3}+\frac2{s^2}+\frac1s$ || lap((t+1)**2,2/s**3+2/s**2+1/s)
+E: $\mathcal L\{\operatorname{sen}^2t\}$ || $\frac12\left(\frac1s-\frac s{s^2+4}\right)$ || lap((1-cos(2*t))/2,(1/s-s/(s**2+4))/2)
+## Transformada inversa de Laplace
+Es leer la tabla al revés. El trabajo real es **álgebra**: acomodar $F(s)$ hasta que cada pieza esté en la tabla.
+- Denominador que se factoriza: fracciones parciales.
+- Cuadrático irreducible: completa el cuadrado.
+- Ajusta constantes: $\frac1{s^2+9}=\frac13\cdot\frac3{s^2+9}$.
+EJ: Halla $\mathcal L^{-1}\left\{\dfrac{s+5}{s^2+2s-3}\right\}$.
+> $\frac{s+5}{(s-1)(s+3)}=\frac{A}{s-1}+\frac B{s+3}$.
+> $s=1$: $A=\frac64=\frac32$. $s=-3$: $B=\frac2{-4}=-\frac12$.
+> $\frac32e^t-\frac12e^{-3t}$.
+OJO: $\frac1{s^3}$ da $\frac{t^2}2$, no $t^2$. Falta el factorial.
+E: $\mathcal L^{-1}\left\{\frac4{s^2}-\frac3{s+2}\right\}$ || $4t-3e^{-2t}$ || lap(4*t-3*exp(-2*t),4/s**2-3/(s+2))
+E: $\mathcal L^{-1}\left\{\frac{2s+6}{s^2+4}\right\}$ || $2\cos2t+3\operatorname{sen}2t$ || lap(2*cos(2*t)+3*sin(2*t),(2*s+6)/(s**2+4))
+E: $\mathcal L^{-1}\left\{\frac1{s(s+1)}\right\}$ || $1-e^{-t}$ || lap(1-exp(-t),1/(s*(s+1)))
+## Laplace: escalón, traslaciones y convolución
+- **Traslación en $s$:** $\mathcal L\{e^{at}f(t)\}=F(s-a)$.
+- **Traslación en $t$:** $\mathcal L\{f(t-a)\,u(t-a)\}=e^{-as}F(s)$.
+- **Por $t$:** $\mathcal L\{t\,f(t)\}=-F'(s)$.
+- **Impulso (Dirac):** $\mathcal L\{\delta(t-a)\}=e^{-as}$.
+- **Convolución:** $(f*g)(t)=\int_0^tf(\tau)g(t-\tau)\,d\tau$ y $\mathcal L\{f*g\}=F(s)\,G(s)$.
+EJ: Halla $\mathcal L^{-1}\left\{\dfrac{s+3}{s^2+2s+5}\right\}$.
+> $s^2+2s+5=(s+1)^2+4$.
+> $\frac{(s+1)+2}{(s+1)^2+4}$.
+> $e^{-t}(\cos2t+\operatorname{sen}2t)$.
+OJO: para $\mathcal L\{t\,u(t-2)\}$ escribe $t=(t-2)+2$. La función debe estar corrida igual que el escalón.
+E: $\mathcal L\{e^{3t}\operatorname{sen}2t\}$ || $\frac2{(s-3)^2+4}$ || lap(exp(3*t)*sin(2*t),2/((s-3)**2+4))
+E: $\mathcal L\{t\,u(t-2)\}$ || $e^{-2s}\left(\frac1{s^2}+\frac2s\right)$ || eq(integrate(t*exp(-s*t),(t,2,oo)),exp(-2*s)*(1/s**2+2/s))
+E: $\mathcal L^{-1}\left\{\frac{e^{-3s}}{s^2}\right\}$ || $(t-3)\,u(t-3)$
+## Solución de EDO con Laplace
+$$\mathcal L\{y'\}=sY-y(0)\qquad \mathcal L\{y''\}=s^2Y-s\,y(0)-y'(0)$$
+1. Transforma toda la ecuación.
+2. Reemplaza las condiciones iniciales y **despeja $Y(s)$**.
+3. Fracciones parciales y transformada inversa.
+
+Brilla cuando la entrada es a trozos o un impulso, y las condiciones entran solas desde el comienzo.
+EJ: Resuelve $y''+3y'+2y=0$, $y(0)=1$, $y'(0)=0$.
+> $s^2Y-s+3(sY-1)+2Y=0$.
+> $Y=\frac{s+3}{(s+1)(s+2)}=\frac2{s+1}-\frac1{s+2}$.
+> $y=2e^{-t}-e^{-2t}$.
+OJO: no olvides el $3\cdot y(0)$ que aparece al transformar $3y'$.
+E: $y'+2y=4$, $y(0)=0$ || $Y=\frac4{s(s+2)}$: $y=2-2e^{-2t}$ || odet(2-2*exp(-2*t),lambda Y:diff(Y,t)+2*Y-4) and (2-2*exp(-2*t)).subs(t,0)==0
+E: $y''+y=t$, $y(0)=0$, $y'(0)=0$ || $Y=\frac1{s^2(s^2+1)}$: $y=t-\operatorname{sen}t$ || odet(t-sin(t),lambda Y:diff(Y,t,2)+Y-t)
+E: $y'+y=u(t-1)$, $y(0)=0$ || $\left(1-e^{-(t-1)}\right)u(t-1)$ || odet(1-exp(-(t-1)),lambda Y:diff(Y,t)+Y-1)
+## Sistemas de ecuaciones diferenciales
+Un sistema lineal se escribe $\vec X'=A\vec X$. Busca los valores y vectores propios de $A$:
+- Reales distintos: $\vec X=c_1\vec v_1e^{\lambda_1t}+c_2\vec v_2e^{\lambda_2t}$.
+- Complejos $\alpha\pm\beta i$: toma la parte real y la imaginaria de $\vec v\,e^{(\alpha+\beta i)t}$.
+- Repetido con un solo vector: $\vec v e^{\lambda t}$ y $(\vec v t+\vec w)e^{\lambda t}$, con $(A-\lambda I)\vec w=\vec v$.
+
+**Estabilidad del origen:** ambas partes reales negativas, estable; alguna positiva, inestable; signos opuestos, silla.
+Toda ecuación de orden 2 se vuelve sistema con $x_1=y$, $x_2=y'$.
+EJ: Resuelve $\vec X'=\begin{pmatrix}4&1\\2&3\end{pmatrix}\vec X$.
+> $\lambda=5$ con $(1,1)$; $\lambda=2$ con $(1,-2)$.
+> $\vec X=c_1\begin{pmatrix}1\\1\end{pmatrix}e^{5t}+c_2\begin{pmatrix}1\\-2\end{pmatrix}e^{2t}$.
+> Ambos positivos: el origen es inestable.
+OJO: $e^{\lambda t}$ multiplica al vector completo, no a una sola componente.
+E: Resuelve $x'=y$, $y'=x$ || $\lambda=\pm1$: $x=c_1e^t+c_2e^{-t}$, $y=c_1e^t-c_2e^{-t}$ || odet(a*exp(t)+b*exp(-t),lambda Y:diff(Y,t,2)-Y)
+E: Convierte $y''+3y'+2y=0$ en sistema || $x_1'=x_2$, $x_2'=-2x_1-3x_2$
+E: Clasifica el origen si $\lambda=-1\pm2i$ || Espiral estable
+## Soluciones por series de potencias
+Cuando los coeficientes no son constantes y nada más sirve. En un **punto ordinario** ($P$ y $Q$ de la forma estándar analíticas ahí) propón
+$$y=\sum_{n=0}^\infty a_nx^n$$
+1. Deriva y reemplaza.
+2. Corre los índices para que todas las sumas tengan $x^n$.
+3. Iguala a cero cada coeficiente: sale la **relación de recurrencia**.
+4. $a_0$ y $a_1$ quedan libres: son las dos constantes.
+
+En un **punto singular regular** se usa Frobenius: $y=\sum a_nx^{n+r}$.
+EJ: Resuelve $y''-xy=0$ (Airy) hasta $x^4$.
+> $\sum(n+2)(n+1)a_{n+2}x^n-\sum_{n\ge1}a_{n-1}x^n=0$.
+> $n=0$: $a_2=0$. $n\ge1$: $a_{n+2}=\frac{a_{n-1}}{(n+2)(n+1)}$.
+> $a_3=\frac{a_0}6$, $a_4=\frac{a_1}{12}$.
+> $y=a_0\left(1+\frac{x^3}6+\cdots\right)+a_1\left(x+\frac{x^4}{12}+\cdots\right)$.
+OJO: si las sumas empiezan en índices distintos, saca aparte los primeros términos.
+E: Recurrencia de $y'=y$ y la función que resulta || $a_{n+1}=\frac{a_n}{n+1}$: $y=a_0e^x$
+E: Recurrencia de $y''+y=0$ || $a_{n+2}=-\frac{a_n}{(n+2)(n+1)}$: coseno y seno
+E: ¿Es $x=0$ ordinario en $x^2y''+xy'+y=0$? || No: $P=\frac1x$, $Q=\frac1{x^2}$. Es singular regular

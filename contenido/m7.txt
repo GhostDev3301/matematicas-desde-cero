@@ -1,0 +1,270 @@
+# Cálculo integral | Integrar es recuperar una función a partir de su cambio. Resolver una ecuación diferencial es, en el fondo, eso mismo.
+## ★ Antiderivadas y constante de integración
+$F$ es antiderivada de $f$ si $F'=f$. Como la derivada de una constante es 0, hay infinitas:
+$$\int f(x)\,dx=F(x)+C$$
+La $C$ no es un adorno: es toda una **familia de curvas**. Una condición inicial, como $y(0)=3$, elige una sola.
+G: x**2; x**2-2; x**2+2 | -3,3,-3,7 | Todas estas curvas tienen la misma derivada, $2x$
+EJ: Halla $y$ si $y'=2x$ y $y(1)=4$.
+> $y=x^2+C$.
+> $4=1+C$, $C=3$.
+> $y=x^2+3$. Ya resolviste una ecuación diferencial con valor inicial.
+OJO: comprueba siempre derivando tu respuesta. Es gratis y no falla.
+E: ¿Es $x\ln x-x$ antiderivada de $\ln x$? || Sí: $\ln x+1-1=\ln x$ || eq(diff(x*log(x)-x,x),log(x))
+E: $y'=3x^2-1$, $y(0)=2$ || $y=x^3-x+2$
+E: $y''=6x$, $y(0)=1$, $y'(0)=2$ || $y=x^3+2x+1$ || eq(diff(x**3+2*x+1,x,2),6*x)
+## ★ Integrales inmediatas
+$$\int x^n\,dx=\frac{x^{n+1}}{n+1}+C\ (n\neq-1)\qquad \int\frac{dx}x=\ln|x|+C$$
+| $\int e^{ax}dx=\frac{e^{ax}}a$ | $\int\operatorname{sen}ax\,dx=-\frac{\cos ax}a$ |
+| $\int\cos ax\,dx=\frac{\operatorname{sen}ax}a$ | $\int\sec^2x\,dx=\tan x$ |
+| $\int\frac{dx}{x^2+a^2}=\frac1a\arctan\frac xa$ | $\int\frac{dx}{\sqrt{a^2-x^2}}=\arcsin\frac xa$ |
+
+Las constantes salen y las sumas se reparten. Los productos **no**.
+EJ: Calcula $\displaystyle\int\frac{x^3-2\sqrt x+4}{x}\,dx$.
+> Divide término a término: $x^2-2x^{-1/2}+\frac4x$.
+> $\frac{x^3}3-4\sqrt x+4\ln|x|+C$.
+OJO: $\int\operatorname{sen}x\,dx=-\cos x$. El signo va aquí, no en la integral del coseno.
+E: $\int(6x^2-4x+5)\,dx$ || $2x^3-2x^2+5x+C$ || anti(6*x**2-4*x+5,2*x**3-2*x**2+5*x)
+E: $\int(e^{3x}+\cos2x)\,dx$ || $\frac{e^{3x}}3+\frac{\operatorname{sen}2x}2+C$ || anti(exp(3*x)+cos(2*x),exp(3*x)/3+sin(2*x)/2)
+E: $\int\dfrac{dx}{x^2+9}$ || $\frac13\arctan\frac x3+C$ || anti(1/(x**2+9),atan(x/3)/3)
+## Sumas de Riemann e integral definida
+El área bajo la curva se aproxima con rectángulos y se afina con más y más:
+$$\int_a^bf(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^nf(x_i)\,\Delta x,\qquad \Delta x=\frac{b-a}n$$
+Es un área **con signo**: lo que queda bajo el eje $x$ resta.
+F: riemann
+EJ: Aproxima $\int_0^2x^2\,dx$ con 4 rectángulos por la derecha.
+> $\Delta x=0.5$; puntos $0.5,\,1,\,1.5,\,2$.
+> $0.5(0.25+1+2.25+4)=3.75$.
+> El valor exacto es $\frac83\approx2.67$: con más rectángulos se acerca.
+OJO: si te piden área total (sin signo), parte la integral donde la función cruza el eje.
+E: Con geometría: $\int_0^3(2x)\,dx$ || Triángulo de base 3 y altura 6: 9 || integrate(2*x,(x,0,3))==9
+E: Con geometría: $\int_{-2}^2\sqrt{4-x^2}\,dx$ || Semicírculo de radio 2: $2\pi$ || integrate(sqrt(4-x**2),(x,-2,2))==2*pi
+E: Si $\int_0^5f=10$ y $\int_0^2f=3$, halla $\int_2^5f$ || $7$
+## ★ Teorema fundamental del cálculo
+Une las dos mitades del cálculo:
+$$\int_a^bf(x)\,dx=F(b)-F(a)\qquad\qquad \frac{d}{dx}\int_a^xf(t)\,dt=f(x)$$
+La primera parte calcula áreas con antiderivadas. La segunda dice que derivar e integrar se deshacen. La solución de $y'=f(x)$, $y(a)=y_0$ es $y=y_0+\int_a^xf(t)\,dt$.
+EJ: Calcula $\int_1^e\frac{dx}x$ y deriva $\int_0^{x^2}\cos t\,dt$.
+> $\ln e-\ln1=1$.
+> Regla de la cadena: $\cos(x^2)\cdot2x$.
+OJO: no olvides multiplicar por la derivada del límite superior cuando no es solo $x$.
+E: $\int_0^2(3x^2-2x)\,dx$ || $8-4=4$ || integrate(3*x**2-2*x,(x,0,2))==4
+E: $\int_0^{\pi}\operatorname{sen}x\,dx$ || $2$ || integrate(sin(x),(x,0,pi))==2
+E: $\dfrac{d}{dx}\displaystyle\int_1^{x}e^{-t^2}\,dt$ || $e^{-x^2}$
+## ★ Integración por sustitución
+Es la regla de la cadena al revés. Elige $u$ = lo de adentro, cuya derivada aparezca (salvo una constante) multiplicando.
+$$\int f(g(x))\,g'(x)\,dx=\int f(u)\,du$$
+En integrales definidas, cambia también los **límites**. Caso muy frecuente: $\int\frac{u'}u\,dx=\ln|u|+C$.
+EJ: Calcula $\int x\,e^{x^2}\,dx$.
+> $u=x^2$, $du=2x\,dx$.
+> $\frac12\int e^u\,du=\frac12e^{x^2}+C$.
+OJO: al final no puede quedar ninguna $x$ mezclada con $u$.
+E: $\int\cos x\operatorname{sen}^3x\,dx$ || $\frac{\operatorname{sen}^4x}4+C$ || anti(cos(x)*sin(x)**3,sin(x)**4/4)
+E: $\int\dfrac{x}{x^2+1}\,dx$ || $\frac12\ln(x^2+1)+C$ || anti(x/(x**2+1),log(x**2+1)/2)
+E: $\int_0^1(2x+1)^3\,dx$ || $u$ de 1 a 3: $\frac12\cdot\frac{81-1}4=10$ || integrate((2*x+1)**3,(x,0,1))==10
+## ★ Integración por partes
+Es la regla del producto al revés:
+$$\int u\,dv=uv-\int v\,du$$
+Para elegir $u$ usa **ILATE**: Inversas, Logarítmicas, Algebraicas, Trigonométricas, Exponenciales. La primera que aparezca es $u$.
+Si $u$ es un polinomio, repite hasta que desaparezca. Con $e^{ax}\cos bx$, hazlo dos veces y **despeja** la integral.
+EJ: Calcula $\int x\,e^{2x}\,dx$.
+> $u=x$, $dv=e^{2x}dx$; $du=dx$, $v=\frac{e^{2x}}2$.
+> $\frac{xe^{2x}}2-\int\frac{e^{2x}}2\,dx$.
+> $\frac{xe^{2x}}2-\frac{e^{2x}}4+C$.
+OJO: cuida el menos al repetir partes. Usa paréntesis.
+E: $\int x\cos x\,dx$ || $x\operatorname{sen}x+\cos x+C$ || anti(x*cos(x),x*sin(x)+cos(x))
+E: $\int\ln x\,dx$ || $x\ln x-x+C$ || anti(log(x),x*log(x)-x)
+E: $\int e^x\operatorname{sen}x\,dx$ || $\frac{e^x}2(\operatorname{sen}x-\cos x)+C$ || anti(exp(x)*sin(x),exp(x)*(sin(x)-cos(x))/2)
+## Integrales trigonométricas
+Para $\int\operatorname{sen}^mx\cos^nx\,dx$:
+- **Un exponente impar:** aparta uno, convierte el resto con $\operatorname{sen}^2+\cos^2=1$ y sustituye.
+- **Ambos pares:** reducción de potencia, $\operatorname{sen}^2x=\frac{1-\cos2x}2$, $\cos^2x=\frac{1+\cos2x}2$.
+- Además: $\int\tan x\,dx=-\ln|\cos x|$ y $\int\sec x\,dx=\ln|\sec x+\tan x|$.
+EJ: Calcula $\int\operatorname{sen}^3x\,dx$.
+> $\int(1-\cos^2x)\operatorname{sen}x\,dx$, $u=\cos x$.
+> $-\int(1-u^2)\,du=-\cos x+\frac{\cos^3x}3+C$.
+OJO: $\int\operatorname{sen}^2x\,dx$ no es $\frac{\operatorname{sen}^3x}3$: falta el $\cos x$.
+E: $\int\cos^2x\,dx$ || $\frac x2+\frac{\operatorname{sen}2x}4+C$ || anti(cos(x)**2,x/2+sin(2*x)/4)
+E: $\int\operatorname{sen}^2x\cos^3x\,dx$ || $\frac{\operatorname{sen}^3x}3-\frac{\operatorname{sen}^5x}5+C$ || anti(sin(x)**2*cos(x)**3,sin(x)**3/3-sin(x)**5/5)
+E: $\int\tan^2x\,dx$ || $\int(\sec^2x-1)\,dx=\tan x-x+C$ || anti(tan(x)**2,tan(x)-x)
+## Sustitución trigonométrica
+Elimina raíces convirtiéndolas en una identidad:
+| Aparece | Usa | Queda |
+| $\sqrt{a^2-x^2}$ | $x=a\operatorname{sen}\theta$ | $a\cos\theta$ |
+| $\sqrt{a^2+x^2}$ | $x=a\tan\theta$ | $a\sec\theta$ |
+| $\sqrt{x^2-a^2}$ | $x=a\sec\theta$ | $a\tan\theta$ |
+
+Al final vuelve a $x$ con el dibujo del triángulo.
+EJ: Calcula $\int\dfrac{dx}{x^2\sqrt{4-x^2}}$.
+> $x=2\operatorname{sen}\theta$, $dx=2\cos\theta\,d\theta$.
+> $\int\frac{2\cos\theta}{4\operatorname{sen}^2\theta\cdot2\cos\theta}d\theta=\frac14\int\csc^2\theta\,d\theta=-\frac14\cot\theta$.
+> Triángulo: $\cot\theta=\frac{\sqrt{4-x^2}}x$. Resultado $-\frac{\sqrt{4-x^2}}{4x}+C$.
+OJO: antes de lanzarte, mira si sirve una sustitución simple. $\int x\sqrt{4-x^2}\,dx$ sale con $u=4-x^2$.
+E: ¿Qué sustitución usas en $\int\frac{dx}{(x^2+9)^{3/2}}$? || $x=3\tan\theta$
+E: $\int\dfrac{dx}{(x^2+9)^{3/2}}$ || $\frac19\int\cos\theta\,d\theta=\frac{x}{9\sqrt{x^2+9}}+C$ || anti((x**2+9)**R(-3,2),x/(9*sqrt(x**2+9)))
+E: $\int\sqrt{1-x^2}\,dx$ || $\frac12\left(\arcsin x+x\sqrt{1-x^2}\right)+C$ || near(diff((asin(x)+x*sqrt(1-x**2))/2,x).subs(x,0.4),sqrt(1-0.16))
+## ★ Integración por fracciones parciales
+Descompón y luego integra cada pieza:
+$$\int\frac{A}{x-r}dx=A\ln|x-r|\qquad \int\frac{B}{(x-r)^2}dx=-\frac{B}{x-r}$$
+$$\int\frac{x}{x^2+a^2}dx=\tfrac12\ln(x^2+a^2)\qquad \int\frac{dx}{x^2+a^2}=\tfrac1a\arctan\tfrac xa$$
+Es el paso central de la ecuación logística $\frac{dP}{dt}=kP(M-P)$.
+EJ: Calcula $\int\dfrac{dx}{x^2-1}$.
+> $\frac1{(x-1)(x+1)}=\frac{1/2}{x-1}-\frac{1/2}{x+1}$.
+> $\frac12\ln\left|\frac{x-1}{x+1}\right|+C$.
+OJO: si el grado de arriba es mayor o igual, divide primero.
+E: $\int\dfrac{5x-1}{(x-2)(x+1)}dx$ || $3\ln|x-2|+2\ln|x+1|+C$ || anti((5*x-1)/((x-2)*(x+1)),3*log(x-2)+2*log(x+1))
+E: $\int\dfrac{x^2}{x+1}dx$ || $x-1+\frac1{x+1}$: $\frac{x^2}2-x+\ln|x+1|+C$ || anti(x**2/(x+1),x**2/2-x+log(x+1))
+E: $\int\dfrac{dP}{P(10-P)}$ || $\frac1{10}\ln\left|\frac P{10-P}\right|+C$ || anti(1/(x*(10-x)),(log(x)-log(10-x))/10)
+## ★ Integrales completando el cuadrado
+Cuando el cuadrático del denominador no se factoriza, complétalo y usa arcotangente:
+$$\int\frac{dx}{(x-h)^2+a^2}=\frac1a\arctan\frac{x-h}a+C$$
+Si arriba hay una $x$, reparte el numerador: una parte que sea la derivada del denominador (logaritmo) y el resto (arcotangente).
+EJ: Calcula $\int\dfrac{dx}{x^2+4x+13}$.
+> $x^2+4x+13=(x+2)^2+9$.
+> $\frac13\arctan\frac{x+2}3+C$.
+OJO: revisa antes el discriminante. Si es positivo, van fracciones parciales.
+E: $\int\dfrac{dx}{x^2-6x+10}$ || $\arctan(x-3)+C$ || anti(1/(x**2-6*x+10),atan(x-3))
+E: $\int\dfrac{2x+4}{x^2+4x+13}dx$ || $\ln(x^2+4x+13)+C$ || anti((2*x+4)/(x**2+4*x+13),log(x**2+4*x+13))
+E: $\int\dfrac{x}{x^2+2x+5}dx$ || $\frac12\ln(x^2+2x+5)-\frac12\arctan\frac{x+1}2+C$ || anti(x/(x**2+2*x+5),log(x**2+2*x+5)/2-atan((x+1)/2)/2)
+## ★ Integrales impropias
+Cuando un límite es infinito o la función explota dentro del intervalo, se reemplaza por un límite:
+$$\int_a^\infty f(x)\,dx=\lim_{b\to\infty}\int_a^bf(x)\,dx$$
+Si el límite es finito, **converge**; si no, diverge. $\int_1^\infty\frac{dx}{x^p}$ converge solo si $p>1$.
+La transformada de Laplace **es** una integral impropia: $\int_0^\infty e^{-st}f(t)\,dt$.
+EJ: Calcula $\int_0^\infty e^{-st}\,dt$ con $s>0$.
+> $\lim_{b\to\infty}\left[-\frac{e^{-st}}s\right]_0^b$.
+> $0+\frac1s=\frac1s$. Es la transformada de Laplace de 1.
+OJO: $\int_{-1}^1\frac{dx}{x^2}$ no es $-2$: explota en 0 y diverge.
+E: $\int_1^\infty\dfrac{dx}{x^3}$ || $\frac12$ || integrate(x**-3,(x,1,oo))==R(1,2)
+E: $\int_0^\infty te^{-t}\,dt$ || Por partes: $1$ || integrate(x*exp(-x),(x,0,oo))==1
+E: ¿Converge $\int_0^1\dfrac{dx}{\sqrt x}$? || Sí, vale $2$ || integrate(1/sqrt(x),(x,0,1))==2
+## Integración numérica (trapecio y Simpson)
+Para integrales sin antiderivada elemental, como $\int e^{-x^2}dx$. Con $h=\frac{b-a}n$:
+$$T=\frac h2[f_0+2f_1+\cdots+2f_{n-1}+f_n]$$
+$$S=\frac h3[f_0+4f_1+2f_2+4f_3+\cdots+4f_{n-1}+f_n]$$
+Simpson necesita $n$ **par** y suele ser mucho más preciso.
+EJ: Aproxima $\int_0^2x^3dx$ con $n=2$ por ambos métodos.
+> $h=1$; $f=0,1,8$.
+> Trapecio: $\frac12(0+2+8)=5$.
+> Simpson: $\frac13(0+4+8)=4$, el valor exacto.
+OJO: los coeficientes de Simpson son 1, 4, 2, 4, …, 4, 1.
+E: Trapecio con $n=2$ para $\int_1^3\frac{dx}x$ || $\frac12\left(1+1+\frac13\right)=\frac76$ || R(1,2)*(1+1+R(1,3))==R(7,6)
+E: Simpson con $n=2$ para $\int_1^3\frac{dx}x$ || $\frac13\left(1+2+\frac13\right)=\frac{10}9$ (exacto: $\ln3\approx1.0986$) || R(1,3)*(3+R(1,3))==R(10,9)
+E: ¿Trapecio sobra o falta si $f''>0$? || Sobra: las cuerdas quedan por encima
+## Área entre curvas
+$$A=\int_a^b[\text{arriba}-\text{abajo}]\,dx$$
+Iguala las funciones para hallar $a$ y $b$, y evalúa un punto intermedio para saber cuál va arriba. Si es más cómodo, integra en $y$: derecha menos izquierda.
+G: x**2; 2*x | -1.5,3,-1.5,5 | Región entre $y=2x$ (arriba) y $y=x^2$, de 0 a 2
+EJ: Área entre $y=x^2$ y $y=2x$.
+> $x^2=2x$: $x=0,2$. Arriba va $2x$.
+> $\int_0^2(2x-x^2)dx=4-\frac83=\frac43$.
+OJO: si las curvas se cruzan en medio, parte la integral.
+E: Área entre $y=4-x^2$ y el eje $x$ || $\frac{32}3$ || integrate(4-x**2,(x,-2,2))==R(32,3)
+E: Área entre $y=\sqrt x$ y $y=x$ || $\frac23-\frac12=\frac16$ || integrate(sqrt(x)-x,(x,0,1))==R(1,6)
+E: Área total entre $y=x^3$ y $y=x$ || $2\int_0^1(x-x^3)dx=\frac12$ || 2*integrate(x-x**3,(x,0,1))==R(1,2)
+## Volúmenes: discos, arandelas y capas
+Al girar una región:
+- **Discos:** $V=\pi\int R^2\,dx$.
+- **Arandelas:** $V=\pi\int(R^2-r^2)\,dx$.
+- **Capas:** $V=2\pi\int(\text{radio})(\text{altura})\,dx$.
+
+Discos y arandelas: rebanada **perpendicular** al eje. Capas: **paralela** al eje.
+EJ: Gira la región bajo $y=x^2$, $0\le x\le2$, alrededor del eje $y$.
+> Capas: radio $x$, altura $x^2$.
+> $2\pi\int_0^2x^3dx=2\pi\cdot4=8\pi$.
+OJO: $R^2-r^2$ no es $(R-r)^2$.
+E: $y=\sqrt x$, de 0 a 4, alrededor del eje $x$ || $\pi\int_0^4x\,dx=8\pi$ || integrate(x,(x,0,4))==8
+E: Región entre $y=x$ y $y=x^2$ alrededor del eje $x$ || $\pi\left(\frac13-\frac15\right)=\frac{2\pi}{15}$ || integrate(x**2-x**4,(x,0,1))==R(2,15)
+E: Deduce el volumen de la esfera girando $y=\sqrt{r^2-x^2}$ || $\pi\int_{-r}^r(r^2-x^2)dx=\frac43\pi r^3$ || eq(integrate(a**2-x**2,(x,-a,a)),R(4,3)*a**3)
+## Longitud de arco
+$$L=\int_a^b\sqrt{1+[f'(x)]^2}\,dx$$
+Es Pitágoras sobre pedacitos: $ds=\sqrt{dx^2+dy^2}$. Muchas de estas integrales no tienen fórmula y se hacen numéricamente.
+EJ: Longitud de $y=\frac23x^{3/2}$ entre 0 y 3.
+> $y'=\sqrt x$, $1+(y')^2=1+x$.
+> $\int_0^3\sqrt{1+x}\,dx=\frac23(8-1)=\frac{14}3$.
+OJO: primero deriva, luego eleva al cuadrado, luego suma 1. En ese orden.
+E: Longitud de $y=3x+1$ de 0 a 2 || $2\sqrt{10}$ || eq(integrate(sqrt(10),(x,0,2)),2*sqrt(10))
+E: Longitud de $y=\cosh x$ de 0 a 1 || $\int_0^1\cosh x\,dx=\operatorname{senh}1$
+E: Plantea la longitud de $y=x^2$ de 0 a 1 || $\int_0^1\sqrt{1+4x^2}\,dx\approx1.479$ || near(Integral(sqrt(1+4*x**2),(x,0,1)).evalf(),1.479,0.001)
+## Trabajo y otras aplicaciones físicas
+- **Fuerza variable:** $W=\int_a^bF(x)\,dx$.
+- **Resorte (Hooke):** $F=kx$, con $x$ el estiramiento.
+- **Valor promedio:** $\bar f=\frac1{b-a}\int_a^bf(x)\,dx$.
+- **Bombeo:** suma (peso de la rebanada) × (distancia que sube).
+EJ: Un resorte se estira 0.2 m con 10 N. ¿Qué trabajo cuesta estirarlo 0.5 m desde el reposo?
+> $k=\frac{10}{0.2}=50$ N/m.
+> $W=\int_0^{0.5}50x\,dx=25(0.25)=6.25$ J.
+OJO: $x$ es el estiramiento, no la longitud total del resorte. En metros.
+E: Valor promedio de $x^2$ en $[0,3]$ || $\frac13\cdot9=3$ || integrate(x**2,(x,0,3))/3==3
+E: $F(x)=3x^2+2$ N, de $x=1$ a $x=3$ m. Trabajo || $26+4=30$ J || integrate(3*x**2+2,(x,1,3))==30
+E: $v(t)=t^2-4t+3$. Desplazamiento de $t=0$ a $t=3$ || $9-18+9=0$: vuelve al punto de partida || integrate(x**2-4*x+3,(x,0,3))==0
+## Ecuaciones paramétricas y coordenadas polares
+**Paramétricas** $x(t),y(t)$:
+$$\frac{dy}{dx}=\frac{y'(t)}{x'(t)}\qquad L=\int\sqrt{x'(t)^2+y'(t)^2}\,dt$$
+**Polares:** $x=r\cos\theta$, $y=r\operatorname{sen}\theta$, $r^2=x^2+y^2$. Área: $\frac12\int r^2\,d\theta$.
+EJ: Área encerrada por el cardioide $r=1+\cos\theta$.
+> $\frac12\int_0^{2\pi}(1+2\cos\theta+\cos^2\theta)d\theta$.
+> $\frac12(2\pi+0+\pi)=\frac{3\pi}2$.
+OJO: en polares el área lleva $\frac12r^2$, no solo $r$.
+E: Pendiente de $x=t^2$, $y=t^3$ en $t=2$ || $\frac{3t^2}{2t}=3$ || R(12,4)==3
+E: Pasa a cartesianas $r=4\cos\theta$ || $r^2=4r\cos\theta$: $(x-2)^2+y^2=4$
+E: Área de un pétalo de $r=\operatorname{sen}2\theta$ || $\frac12\int_0^{\pi/2}\operatorname{sen}^22\theta\,d\theta=\frac\pi8$ || integrate(sin(2*x)**2,(x,0,pi/2))/2==pi/8
+## Sucesiones y límites de sucesiones
+Una sucesión es una lista $a_1,a_2,a_3,\ldots$ Converge si $a_n$ se acerca a un número. Los límites se calculan como los de funciones cuando $x\to\infty$.
+- $r^n\to0$ si $|r|<1$.
+- $\left(1+\frac kn\right)^n\to e^k$.
+- Rapidez: $\ln n\ll n^p\ll a^n\ll n!$ (con $a>1$).
+EJ: Halla $\lim_{n\to\infty}\dfrac{3n^2+1}{n^2-n}$.
+> Divide entre $n^2$: $\frac{3+1/n^2}{1-1/n}\to3$.
+OJO: $(-1)^n$ está acotada pero **no** converge.
+E: $\lim\dfrac{2^n}{n!}$ || $0$, porque el factorial crece más rápido
+E: $\lim\left(1-\frac2n\right)^n$ || $e^{-2}$ || limit((1-2/x)**x,x,oo)==exp(-2)
+E: Término general de $\frac12,-\frac14,\frac18,-\frac1{16},\ldots$ || $\frac{(-1)^{n+1}}{2^n}$ con $n\ge1$ || R((-1)**3,4)==R(-1,4)
+## Series geométricas y telescópicas
+Una **serie** es la suma infinita de una sucesión; vale el límite de sus sumas parciales.
+- **Geométrica:** $\sum_{n=0}^\infty ar^n=\frac a{1-r}$ si $|r|<1$; diverge si $|r|\ge1$.
+- **Telescópica:** los términos se cancelan entre sí; se descubre con fracciones parciales.
+EJ: Suma $\sum_{n=1}^\infty\frac1{n(n+1)}$.
+> $\frac1n-\frac1{n+1}$.
+> Suma parcial: $1-\frac1{N+1}\to1$.
+OJO: la $a$ de la fórmula es el **primer término**, esté donde esté el índice inicial.
+E: $\sum_{n=0}^\infty\left(\frac23\right)^n$ || $3$ || 1/(1-R(2,3))==3
+E: $\sum_{n=1}^\infty\frac{5}{4^n}$ || $\frac{5/4}{1-1/4}=\frac53$ || R(5,4)/(1-R(1,4))==R(5,3)
+E: Escribe $\dfrac1{1+x}$ como serie || $\sum(-1)^nx^n$, $|x|<1$
+## ★ Criterios de convergencia
+1. **Término n-ésimo:** si $a_n\not\to0$, diverge. (Si $\to0$, no se sabe.)
+2. **Serie p:** $\sum\frac1{n^p}$ converge si y solo si $p>1$.
+3. **Comparación** (directa o por límite) con una p o geométrica.
+4. **Alternantes:** si $|a_n|$ decrece a 0, converge.
+5. **Razón:** $L=\lim\left|\frac{a_{n+1}}{a_n}\right|$. $L<1$ converge, $L>1$ diverge, $L=1$ no decide. Es el de los factoriales y potencias.
+6. **Integral:** si $f$ es positiva, continua y decreciente.
+EJ: ¿Converge $\sum\frac{2^n}{n!}$?
+> $\frac{a_{n+1}}{a_n}=\frac{2}{n+1}\to0<1$.
+> Converge.
+OJO: la armónica $\sum\frac1n$ **diverge** aunque sus términos van a 0.
+E: $\sum\dfrac{n}{2n+1}$ || Término $\to\frac12\neq0$: diverge
+E: $\sum\dfrac1{n^2+3}$ || Comparación con $\frac1{n^2}$: converge
+E: $\sum\dfrac{(-1)^n}{\sqrt n}$ || Alternante: converge, pero no absolutamente ($p=\frac12$)
+## ★ Series de potencias y radio de convergencia
+$$\sum_{n=0}^\infty c_n(x-a)^n$$
+Converge en un intervalo centrado en $a$ de **radio** $R$. Se halla con el criterio de la razón exigiendo $L<1$, y los **extremos se revisan aparte**.
+Dentro del intervalo se deriva e integra término a término. Eso permite resolver ecuaciones diferenciales con series.
+EJ: Intervalo de convergencia de $\sum_{n=1}^\infty\dfrac{x^n}{n}$.
+> Razón: $|x|\frac n{n+1}\to|x|<1$, $R=1$.
+> $x=1$: armónica, diverge. $x=-1$: alternante, converge.
+> $[-1,1)$.
+OJO: con $L=1$ la razón no decide. Por eso hay que probar los extremos a mano.
+E: Radio de $\sum\dfrac{x^n}{n!}$ || $\frac{|x|}{n+1}\to0$: $R=\infty$
+E: Radio de $\sum\dfrac{(x-2)^n}{3^n}$ || $R=3$, intervalo $(-1,5)$
+E: Deriva $\sum_{n=0}^\infty x^n=\frac1{1-x}$ || $\sum_{n=1}^\infty nx^{n-1}=\frac1{(1-x)^2}$ || eq(diff(1/(1-x),x),1/(1-x)**2)
+## ★ Series de Taylor y Maclaurin
+$$f(x)=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n$$
+Maclaurin es el caso $a=0$. Estas hay que saberlas:
+$$e^x=\sum\frac{x^n}{n!}\qquad \operatorname{sen}x=\sum\frac{(-1)^nx^{2n+1}}{(2n+1)!}\qquad \cos x=\sum\frac{(-1)^nx^{2n}}{(2n)!}$$
+G: sin(x); x - x**3/6 + x**5/120 | -5,5,-3,3 | El seno (azul) y sus tres primeros términos (roja)
+EJ: Serie de $e^{-x^2}$ y aproxima $\int_0^1e^{-x^2}dx$ con tres términos.
+> $1-x^2+\frac{x^4}2-\cdots$
+> $1-\frac13+\frac1{10}=\frac{23}{30}\approx0.767$ (real: $0.747$).
+OJO: aprovecha las series conocidas y reemplaza. Derivar $n$ veces es el último recurso.
+E: Tres primeros términos de $\cos2x$ || $1-2x^2+\frac23x^4$ || eq(series(cos(2*x),x,0,6).removeO(),1-2*x**2+R(2,3)*x**4)
+E: Taylor de $\ln x$ en $a=1$, tres términos || $(x-1)-\frac{(x-1)^2}2+\frac{(x-1)^3}3$ || eq(diff(log(x),x,3).subs(x,1)/6,R(1,3))
+E: Con series: $\lim_{x\to0}\dfrac{\operatorname{sen}x-x}{x^3}$ || $-\frac16$ || limit((sin(x)-x)/x**3,x,0)==R(-1,6)

@@ -1,0 +1,164 @@
+# Geometría | Figuras, medidas y rectas. Aquí nacen los planteamientos de optimización, razones de cambio, áreas y volúmenes.
+## Ángulos y rectas paralelas
+- **Complementarios** suman $90°$; **suplementarios** suman $180°$.
+- **Opuestos por el vértice** son iguales.
+- Si una recta corta a dos **paralelas**: los correspondientes son iguales, los alternos internos son iguales y los conjugados internos suman $180°$.
+EJ: Dos ángulos suplementarios miden $3x+10$ y $2x+20$ grados. Hállalos.
+> $5x+30=180$, $x=30$.
+> Miden $100°$ y $80°$.
+OJO: las igualdades de la transversal solo valen si las rectas **son paralelas**.
+E: Complemento de $37°$ || $53°$ || 90-37==53
+E: Dos ángulos opuestos por el vértice miden $4x-5$ y $2x+25$. Halla $x$ || $2x=30$, $x=15$ (miden $55°$) || 4*15-5==55 and 2*15+25==55
+E: Entre paralelas, dos conjugados internos miden $x$ y $2x$. Hállalos || $3x=180$: $60°$ y $120°$
+## Triángulos: clasificación y propiedades
+Por lados: equilátero, isósceles, escaleno. Por ángulos: acutángulo, rectángulo, obtusángulo.
+- Los ángulos internos suman $180°$.
+- Un ángulo externo es la suma de los dos internos no adyacentes.
+- **Desigualdad triangular:** cada lado es menor que la suma de los otros dos.
+- A mayor lado se opone mayor ángulo. En un isósceles, los ángulos de la base son iguales.
+EJ: En un isósceles el ángulo desigual mide $40°$. Halla los otros.
+> $180-40=140$.
+> Cada uno mide $70°$.
+OJO: lados 3, 4 y 8 no forman triángulo, porque $3+4<8$.
+E: Los ángulos son $x$, $2x$ y $3x$. ¿Qué triángulo es? || $x=30$: $30°,60°,90°$, rectángulo || 30+60+90==180
+E: ¿Existe un triángulo de lados 5, 7 y 11? || Sí: $5+7=12>11$ || 5+7>11
+E: Un ángulo externo mide $110°$ y un interno no adyacente mide $45°$. Halla el otro no adyacente || $110-45=65°$
+## Congruencia de triángulos
+Dos triángulos son **congruentes** si tienen misma forma y mismo tamaño. No hay que comprobar los seis elementos; basta con:
+- **LLL:** los tres lados.
+- **LAL:** dos lados y el ángulo **entre** ellos.
+- **ALA:** dos ángulos y el lado entre ellos (también AAL).
+- **Hipotenusa-cateto** en rectángulos.
+EJ: En un isósceles $AB=AC$, $M$ es el punto medio de $BC$. ¿Por qué $AM\perp BC$?
+> $AB=AC$, $BM=MC$ y $AM$ es común: congruentes por LLL.
+> Entonces los ángulos en $M$ son iguales y suman $180°$: miden $90°$.
+OJO: AAA no prueba congruencia, solo semejanza. LLA tampoco sirve en general.
+E: Dos triángulos tienen lados 5 y 8 y el ángulo entre ellos de $60°$. ¿Son congruentes? || Sí, por LAL
+E: Dos triángulos tienen ángulos iguales de $50°,60°,70°$. ¿Son congruentes? || No necesariamente: solo son semejantes
+E: $\triangle ABC\cong\triangle DEF$ con $AB=2x+1$, $DE=11$. Halla $x$ || $x=5$ || 2*5+1==11
+## ★ Semejanza de triángulos y teorema de Tales
+Dos triángulos son **semejantes** si tienen ángulos iguales y lados proporcionales. Basta con **dos ángulos iguales** (AA).
+$$\frac{a}{a'}=\frac{b}{b'}=\frac{c}{c'}=k$$
+Si las longitudes escalan por $k$, las **áreas** escalan por $k^2$ y los **volúmenes** por $k^3$.
+**Tales:** rectas paralelas cortan segmentos proporcionales en dos transversales.
+EJ: Un tanque cónico tiene radio 3 m y altura 6 m. Si el agua llega a altura $h$, ¿cuál es el radio $r$ de la superficie?
+> El cono de agua es semejante al tanque: $\frac rh=\frac36$.
+> $r=\frac h2$. Este paso resuelve los problemas de tanques en cálculo.
+OJO: empareja lados **correspondientes**, los opuestos a ángulos iguales.
+E: Una persona de 1.8 m proyecta 2.4 m de sombra; un edificio, 20 m. ¿Qué altura tiene? || $\frac{1.8}{2.4}\cdot20=15$ m || R(18,24)*20==15
+E: Dos triángulos semejantes tienen razón $1:3$. Si el pequeño tiene área 4, ¿y el grande? || $4\cdot9=36$
+E: En un triángulo, una paralela a la base corta un lado en partes 4 y 6. Si el otro lado mide 15, ¿en qué partes queda? || Razón $4:6$: 6 y 9 || R(4,10)*15==6
+## Teorema de Pitágoras
+En todo triángulo **rectángulo**, con hipotenusa $c$:
+$$a^2+b^2=c^2$$
+Ternas útiles: 3-4-5, 5-12-13, 8-15-17, y sus múltiplos. También funciona al revés: si se cumple, el triángulo es rectángulo.
+EJ: Una escalera de 13 m se apoya con el pie a 5 m de la pared. ¿A qué altura llega?
+> $h^2=169-25=144$.
+> $h=12$ m.
+OJO: la hipotenusa es el lado opuesto al ángulo recto. Si buscas un cateto, se **resta**.
+E: Diagonal de un cuadrado de lado 6 || $6\sqrt2$ || eq(sqrt(72),6*sqrt(2))
+E: Altura de un triángulo equilátero de lado 4 || $\sqrt{16-4}=2\sqrt3$ || eq(sqrt(12),2*sqrt(3))
+E: ¿Es rectángulo el triángulo de lados 7, 24, 25? || Sí: $49+576=625$ || 49+576==625
+## Perímetros y áreas de figuras planas
+- Triángulo $\frac{bh}{2}$; rectángulo $bh$; paralelogramo $bh$.
+- Trapecio $\frac{(B+b)h}{2}$; rombo $\frac{D\,d}{2}$.
+- Círculo: área $\pi r^2$, circunferencia $2\pi r$.
+- **Herón:** $A=\sqrt{s(s-a)(s-b)(s-c)}$, con $s$ la mitad del perímetro.
+EJ: Un rectángulo tiene perímetro 20. Expresa el área en función de la base $x$.
+> $2x+2h=20$, así $h=10-x$.
+> $A(x)=x(10-x)$. Así empieza todo problema de optimización.
+OJO: la altura es siempre **perpendicular** a la base, no el lado inclinado.
+E: Área de un trapecio con bases 10 y 6 y altura 5 || $\frac{16\cdot5}{2}=40$ || 16*5/2==40
+E: Área del triángulo de lados 5, 6, 7 || $s=9$: $\sqrt{9\cdot4\cdot3\cdot2}=6\sqrt6$ || eq(sqrt(9*4*3*2),6*sqrt(6))
+E: Área entre dos círculos concéntricos de radios 5 y 3 || $\pi(25-9)=16\pi$
+## Circunferencia: arcos, sectores y ángulos
+Con el ángulo $\theta$ en **radianes**:
+$$\text{arco }s=r\theta\qquad \text{sector }A=\tfrac12r^2\theta$$
+- Ángulo central = su arco. Ángulo **inscrito** = la mitad de su arco.
+- Un ángulo inscrito en un semicírculo mide $90°$.
+- El radio es perpendicular a la tangente en el punto de contacto.
+EJ: Halla el arco y el área del sector de radio 6 y ángulo $60°$.
+> $60°=\frac\pi3$.
+> $s=6\cdot\frac\pi3=2\pi$.
+> $A=\frac12\cdot36\cdot\frac\pi3=6\pi$.
+OJO: esas fórmulas fallan si metes el ángulo en grados.
+E: Arco de un ángulo de 2 radianes en radio 5 || $s=10$
+E: Un ángulo inscrito abarca un arco de $80°$. ¿Cuánto mide? || $40°$
+E: Un sector de radio 4 tiene área $4\pi$. Halla su ángulo || $\frac12\cdot16\,\theta=4\pi$, $\theta=\frac\pi2$ || eq(8*pi/2,4*pi)
+## ★ Áreas y volúmenes: prisma, cilindro, cono y esfera
+| Sólido | Volumen | Área superficial |
+| Prisma recto | $A_b\,h$ | $2A_b+P_b h$ |
+| Cilindro | $\pi r^2h$ | $2\pi r^2+2\pi rh$ |
+| Cono | $\frac13\pi r^2h$ | $\pi r^2+\pi r\ell$ |
+| Esfera | $\frac43\pi r^3$ | $4\pi r^2$ |
+
+En el cono, $\ell=\sqrt{r^2+h^2}$ es la generatriz.
+EJ: Una lata cilíndrica tiene volumen 500 cm³. Expresa su área en función de $r$.
+> $h=\frac{500}{\pi r^2}$.
+> $A=2\pi r^2+2\pi r\cdot\frac{500}{\pi r^2}=2\pi r^2+\frac{1000}{r}$.
+OJO: si duplicas el radio de una esfera, el volumen se multiplica por 8, no por 2.
+E: Volumen de una esfera de radio 3 || $36\pi$ || R(4,3)*27==36
+E: Volumen y área lateral del cono con $r=3$, $h=4$ || $V=12\pi$; $\ell=5$, lateral $15\pi$ || R(1,3)*9*4==12
+E: Una caja sin tapa tiene base cuadrada de lado $x$ y altura $h$. Escribe su área || $x^2+4xh$
+## Plano cartesiano, distancia y punto medio
+$$d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\qquad M=\left(\frac{x_1+x_2}{2},\frac{y_1+y_2}{2}\right)$$
+La distancia es Pitágoras: los catetos son las diferencias en $x$ y en $y$.
+EJ: Distancia y punto medio entre $(-1,2)$ y $(3,5)$.
+> $d=\sqrt{4^2+3^2}=5$.
+> $M=\left(1,\frac72\right)$.
+OJO: en la distancia se **restan** coordenadas; en el punto medio se **suman**.
+E: Distancia de $(2,-3)$ al origen || $\sqrt{13}$ || 4+9==13
+E: $M(1,4)$ es el punto medio de $A(3,1)$ y $B$. Halla $B$ || $(-1,7)$ || (3-1)/2==1 and (1+7)/2==4
+E: ¿Qué puntos del eje $x$ están a distancia 5 de $(1,4)$? || $(x-1)^2=9$: $(4,0)$ y $(-2,0)$ || 9+16==25
+## ★ Recta: pendiente y ecuaciones
+$$m=\frac{y_2-y_1}{x_2-x_1}\qquad y-y_1=m(x-x_1)\qquad y=mx+b$$
+La pendiente dice cuánto cambia $y$ por cada unidad de $x$. La derivada es exactamente eso, en un instante. La forma **punto-pendiente** es la que usarás para rectas tangentes.
+EJ: Recta que pasa por $(1,2)$ y $(3,8)$.
+> $m=\frac{6}{2}=3$.
+> $y-2=3(x-1)$.
+> $y=3x-1$.
+OJO: recta horizontal, $m=0$. Recta vertical, la pendiente **no existe** y la ecuación es $x=c$.
+G: 3*x-1 | -2,4,-4,9 | $y=3x-1$: sube 3 por cada unidad que avanza
+E: Pendiente entre $(-2,5)$ y $(4,2)$ || $-\frac12$ || R(2-5,4+2)==R(-1,2)
+E: Recta con pendiente $-2$ por $(3,1)$ || $y=-2x+7$ || -2*3+7==1
+E: Pendiente e intersecciones de $3x+4y=12$ || $m=-\frac34$; corta en $(4,0)$ y $(0,3)$ || 3*4==12 and 4*3==12
+## ★ Rectas paralelas y perpendiculares
+- Paralelas: $m_1=m_2$.
+- Perpendiculares: $m_1m_2=-1$, es decir $m_2=-\frac{1}{m_1}$.
+
+La recta **normal** a una curva es la perpendicular a la tangente, y las trayectorias ortogonales usan esta misma relación.
+EJ: Recta perpendicular a $y=2x+1$ que pasa por $(4,3)$.
+> $m=-\frac12$.
+> $y-3=-\frac12(x-4)$.
+> $y=-\frac12x+5$.
+OJO: hay que **invertir y cambiar el signo**, las dos cosas.
+E: Recta paralela a $y=3x-2$ por $(1,4)$ || $y=3x+1$ || 3+1==4
+E: ¿Son perpendiculares $2x-3y=6$ y $3x+2y=1$? || Sí: $\frac23\cdot\left(-\frac32\right)=-1$ || R(2,3)*R(-3,2)==-1
+E: Mediatriz del segmento de $(0,0)$ a $(4,2)$ || Punto medio $(2,1)$, pendiente $-2$: $y=-2x+5$ || -4+5==1
+## Circunferencia y parábola (ecuaciones)
+$$(x-h)^2+(y-k)^2=r^2\qquad y=a(x-h)^2+k$$
+- Circunferencia: centro $(h,k)$ y radio $r$.
+- Parábola: vértice $(h,k)$; abre hacia arriba si $a>0$. En $y=ax^2+bx+c$ el vértice está en $x=-\frac{b}{2a}$.
+
+Si viene desarrollada, **completa el cuadrado**.
+EJ: Centro y radio de $x^2+y^2-6x+4y-3=0$.
+> $(x^2-6x+9)+(y^2+4y+4)=3+9+4$.
+> $(x-3)^2+(y+2)^2=16$.
+> Centro $(3,-2)$, radio 4.
+OJO: en $(x+2)^2$ el centro está en $-2$, con el signo contrario.
+G: x**2-4*x+1 | -1,5,-4,6 | $y=x^2-4x+1$: vértice en $(2,-3)$
+E: Ecuación de la circunferencia con centro $(-1,2)$ y radio 5 || $(x+1)^2+(y-2)^2=25$
+E: Vértice de $y=x^2-4x+1$ || $x=2$, $y=-3$: $(2,-3)$ || 4-8+1==-3
+E: Vértice y cortes con el eje $x$ de $y=-x^2+2x+3$ || Vértice $(1,4)$; cortes $x=-1$ y $x=3$ || -1+2+3==4 and -9+6+3==0
+## Elipse e hipérbola (ecuaciones)
+$$\frac{(x-h)^2}{a^2}+\frac{(y-k)^2}{b^2}=1\qquad \frac{(x-h)^2}{a^2}-\frac{(y-k)^2}{b^2}=1$$
+- **Elipse:** semiejes $a$ y $b$. Focos a distancia $c=\sqrt{a^2-b^2}$ del centro, sobre el eje mayor (si $a>b$).
+- **Hipérbola:** focos a $c=\sqrt{a^2+b^2}$ y asíntotas $y-k=\pm\frac ba(x-h)$. Abre hacia el eje de la variable **positiva**.
+EJ: Analiza $4x^2+9y^2=36$.
+> Divide entre 36: $\frac{x^2}{9}+\frac{y^2}{4}=1$.
+> Elipse con $a=3$, $b=2$.
+> $c=\sqrt5$: focos $(\pm\sqrt5,0)$.
+OJO: primero deja un 1 a la derecha; antes de eso no puedes leer $a$ ni $b$.
+E: Focos de $\frac{x^2}{25}+\frac{y^2}{16}=1$ || $c=3$: $(\pm3,0)$ || 25-16==9
+E: Asíntotas de $\frac{x^2}{4}-\frac{y^2}{9}=1$ || $y=\pm\frac32x$
+E: Identifica $x^2-4y^2=4$ || $\frac{x^2}{4}-y^2=1$: hipérbola horizontal, $a=2$, $b=1$
