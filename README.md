@@ -59,3 +59,8 @@ Cada tema lleva exactamente 3 ejercicios. El segundo sale en el diagnóstico y e
 ## Créditos
 
 Contenido y código hechos con ayuda de Claude, de Anthropic.
+
+## Licencia
+
+- Código: [MIT](LICENSE).
+- Textos del curso: [CC BY 4.0](LICENSE-CONTENIDO.md). Puedes usarlos y adaptarlos si das crédito.
