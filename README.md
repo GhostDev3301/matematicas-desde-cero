@@ -54,7 +54,7 @@ Cada tema lleva exactamente 3 ejercicios. El segundo sale en el diagnóstico y e
 
 ## Qué está comprobado
 
-`construir.py` comprueba con SymPy 345 de los 492 ejercicios. Las demás son sobre todo preguntas de concepto o de planteamiento, sin revisión automática. Si encuentras un error, abre un issue.
+`construir.py` comprueba con SymPy 345 de los 492 ejercicios. Los demás son sobre todo preguntas de concepto o de planteamiento, sin revisión automática. Si encuentras un error, abre un issue.
 
 ## Créditos
 
